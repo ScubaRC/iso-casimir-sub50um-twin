@@ -293,9 +293,5 @@
         }
       ]
     }
-  },
-  "self_calibrated_4nuisance_crossovers_um": {
-    "v2_stage1_4K_unsqueezed": 11.36,
-    "v2_stage2_45mK_10dB_JPA_squeezed": 4.55
   }
 }

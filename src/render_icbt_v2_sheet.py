@@ -23,9 +23,9 @@ import matplotlib.patches as patches
 import mujoco
 import numpy as np
 
-BASE_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a")
-SCRATCH_DIR = BASE_DIR / "scratch" / "iso_casimir_twin"
-sys.path.insert(0, str(SCRATCH_DIR))
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRATCH_DIR = REPO_ROOT / "data"
+sys.path.insert(0, str(REPO_ROOT / "src"))
 import simulate_icbt_v2_hardened as v2
 
 
@@ -265,7 +265,7 @@ def main() -> None:
     ax_d.grid(True, which="both", linestyle=":", alpha=0.45)
     ax_d.legend(loc="center right", fontsize=7.0, framealpha=0.93)
 
-    out_png = BASE_DIR / "icbt_sub50um_engineering_and_exclusion_sheet.png"
+    out_png = REPO_ROOT / "cad" / "icbt_sub50um_engineering_and_exclusion_sheet.png"
     fig.savefig(out_png, dpi=220)
     plt.close(fig)
     print(f"Updated master v2 figure -> {out_png}")

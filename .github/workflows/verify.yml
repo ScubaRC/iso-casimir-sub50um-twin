@@ -1,0 +1,41 @@
+name: Verify Sub-50um Solvers & Lean 4 Proofs
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  verify-icbt-v2-and-proofs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v4
+
+      - name: Run 6-Vector Break-Test, 3D Hankel-Bessel Solver & Cleanroom Cliff Audit
+        run: |
+          uv run src/break_test_icbt_v1.py
+          uv run src/simulate_icbt_v2_hardened.py
+          uv run src/audit_weakening_and_fab_cliffs.py
+
+      - name: Install Lean 4 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+          $HOME/.elan/bin/elan toolchain install leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan toolchain install stable
+          $HOME/.elan/bin/elan default leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan default stable
+
+      - name: Kernel-check all 12 Lean 4 theorems and forbid sorryAx
+        run: |
+          lean --version
+          OUT=$(lean lean/IsoCasimirTwinTheorems.lean 2>&1)
+          echo "$OUT"
+          if echo "$OUT" | grep -q "sorryAx"; then
+            echo "ERROR: sorryAx detected in IsoCasimirTwinTheorems.lean!"
+            exit 1
+          fi

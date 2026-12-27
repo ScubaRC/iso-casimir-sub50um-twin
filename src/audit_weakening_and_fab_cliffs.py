@@ -18,8 +18,7 @@ from pathlib import Path
 import numpy as np
 from scipy.special import jv
 
-BASE_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a")
-REL_DIR = BASE_DIR / "iso_casimir_twin_release"
+REL_DIR = Path(__file__).resolve().parent.parent
 OUT_JSON = REL_DIR / "data" / "icbt_v2_integrity_and_weakening_cliffs.json"
 
 G_SI = 6.67430e-11

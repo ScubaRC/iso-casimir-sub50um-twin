@@ -29,8 +29,10 @@ from pathlib import Path
 import numpy as np
 from scipy.special import jv
 
-SCRATCH_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin")
-sys.path.insert(0, str(SCRATCH_DIR))
+SRC_DIR = Path(__file__).resolve().parent
+DATA_DIR = SRC_DIR.parent / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
+sys.path.insert(0, str(SRC_DIR))
 import simulate_iso_casimir_yukawa as v1
 
 HBAR = 1.054571817e-34
@@ -481,7 +483,7 @@ def main() -> None:
         "attack4_exact_hankel_vs_wkb": r4,
         "attack5_6_correlated_s0_false_positives": r5,
     }
-    (SCRATCH_DIR / "icbt_v1_break_test_report.json").write_text(json.dumps(report, indent=2))
+    (DATA_DIR / "icbt_v1_break_test_report.json").write_text(json.dumps(report, indent=2))
     print(json.dumps(report, indent=2))
 
 

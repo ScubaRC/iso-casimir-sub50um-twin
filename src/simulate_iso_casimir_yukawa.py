@@ -503,7 +503,7 @@ def published_exclusion_curves() -> dict:
 
 
 def main() -> None:
-    out_dir = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin")
+    out_dir = Path(__file__).resolve().parent.parent / "data"
     out_dir.mkdir(parents=True, exist_ok=True)
 
     ew_bench = benchmark_eotwash_2020()

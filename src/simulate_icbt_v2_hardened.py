@@ -276,7 +276,8 @@ def verify_v2_physics_and_reach() -> dict:
 
 
 def main() -> None:
-    out_dir = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin")
+    out_dir = Path(__file__).resolve().parent.parent / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
     res = verify_v2_physics_and_reach()
     (out_dir / "icbt_v2_hardened_results.json").write_text(json.dumps(res, indent=2))
     print(f"Fast vectorized v2 run complete! lambda(|alpha|=1): Stage-1 = {res['stages']['v2_stage1_4K_unsqueezed']['lambda_at_alpha_eq_1_um']} um, Stage-2 = {res['stages']['v2_stage2_45mK_10dB_JPA_squeezed']['lambda_at_alpha_eq_1_um']} um")

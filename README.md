@@ -1,35 +1,78 @@
-# Hardened Iso-Casimir Bilayer Subsurface Twin (`ICBT v2`) — Sub-50 μm Yukawa Gravity Verification Suite
+# Sub-50 μm Short-Range Gravity Verification with a Cryogenic Iso-Casimir Bilayer Twin (`ICBT v2`)
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672652.svg)](https://doi.org/10.5281/zenodo.25672652)
+[![Verify Sub-50um Solvers & Lean 4 Proofs](https://github.com/ScubaRC/iso-casimir-sub50um-twin/actions/workflows/verify.yml/badge.svg)](https://github.com/ScubaRC/iso-casimir-sub50um-twin/actions/workflows/verify.yml)
+[![ORCID: 0009-0003-3707-1216](https://img.shields.io/badge/ORCID-0009--0003--3707--1216-A6CE39.svg)](https://orcid.org/0009-0003-3707-1216)
+[![Lean 4.34.1: 12 Theorems (0 sorryAx)](https://img.shields.io/badge/Lean%204.34.1-12%20Theorems%20(0%20sorryAx)-success.svg)](lean/IsoCasimirTwinTheorems.lean)
+[![License: MIT / CC-BY-4.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0-blue.svg)](LICENSE)
 
-**Author:** Timothy E. Herbin (*Scuba Research Collective / ScubaRC*, ORCID: [0009-0003-3707-1216](https://orcid.org/0009-0003-3707-1216))  
+**Author:** Timothy E. Herbin (*Scuba Research Collective — ScubaRC* · [ORCID 0009-0003-3707-1216](https://orcid.org/0009-0003-3707-1216) · `herbin.tim@gmail.com`)  
 **Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25672652`](https://doi.org/10.5281/zenodo.25672652) (Concept DOI: [`10.5281/zenodo.25672651`](https://doi.org/10.5281/zenodo.25672651))  
-**Verification:** 12 Lean 4.34.1 Theorems (`0 sorryAx`), 6-Vector Condensed-Matter & Statistical Break-Test (`v1 -> v2`), Push-to-Failure Cleanroom & `G_eff -> 0` Gravity-Shutoff Integrity Audit (`src/audit_weakening_and_fab_cliffs.py`), Converged 2,400-Node 3D Cylindrical Hankel–Bessel Kernel (calibrated within `4.6%` of Eöt-Wash 2020 with zero free parameters), Watertight `.stl` & Audited MuJoCo MJCF Twins (`27.43347 g` exact parity, `0` audit errors/warnings), and 360° Filament PBR Turntable Videos.
+**Preprint Manuscript:** [`paper/IsoCasimir_Sub50um_Yukawa_Preprint.pdf`](paper/IsoCasimir_Sub50um_Yukawa_Preprint.pdf)
 
-## Key Engineering & Physics Highlights (`ICBT v2`)
-1. **Six-Vector Adversarial Break-Test of `v1` (`src/break_test_icbt_v1.py`):** Exposes and eliminates four subtle failure modes of naive sub-Kelvin levitated optomechanical designs:
-   - *Wire-Free Optical Cavity Quench:* Replaces `1064 nm` optical Fabry–Pérot readout (`1.03 mW` circulating power -> `62.1 K` `Au` quench / `3.31 K` supermirror heating) with a sub-attowatt (`< 0.05 aW`) superconducting inductive flux pickup + remote `10 dB` Josephson Parametric Amplifier (`T_eq = 34.2 mK` in UHV, conservatively operated at `45 mK`).
-   - *Varpula–Poutanen Magnetic Johnson Noise & Foucault Eddy Drag:* Replaces pure cryogenic `Au` skins + rim coils (`1.25 aN·m/√Hz`, `Q_eddy = 2.9 × 10⁶`) with an enclosed top Type-I bulk `Ta` Meissner levitation cup (`440.1 mg` puck, `Q = 1.0 × 10⁷`) and `85 nm` resistive `Au₀.₈Pd₀.₂` surface skins (`Q_eddy = 7.4 × 10¹⁶`, magnetic Johnson floor `1.27 × 10⁻²³ N·m/√Hz`).
-   - *Mid-Ribbed Crash-Safe Window:* Clamps a `1.83 μm` `AuPd/Ta/Si₃N₄/AuPd` stationary window with a mid-radius silicon rib at `g₁ = g₂ = 3.0 μm` (`s_min = 8.0 μm`, `5.9×` tilt margin at `25 μrad`, `δz_CTE = 1.08 am`).
-   - *2-Nuisance `(η, Δs₀)` Profile-Likelihood Coverage:* Jointly profiles global torque scale (`η`) and correlated zero-point gap offset (`Δs₀ = 30–45 nm`), restoring nominal `4.70%` (`95% CL`) false-positive coverage across 5,000 blind null Monte Carlo trials.
-2. **Projected `95% CL` Yukawa Exclusion Reach (`src/simulate_icbt_v2_hardened.py` & `src/audit_weakening_and_fab_cliffs.py`):**
-   - **`4.2 K` Liquid-Helium Baseline (`0 dB` SQUID):** Crosses `|α| = 1` at **`λ = 10.97 μm`** (`2-nuisance`) / **`11.36 μm`** (`4-nuisance` etch-self-calibrated).
-   - **`45 mK` Dilution-Refrigerator Stage (`10 dB` JPA):** Crosses `|α| = 1` at **`λ = 4.18 μm`** (`2-nuisance`) / **`4.55 μm`** (`4-nuisance` etch-self-calibrated, surviving asymmetric cleanroom gold-etch errors past `630 nm` coherent / `7.1 μm` random trench RMS!).
-   - **Closing the Sub-`38.6 μm` `G_eff -> 0` Gravity-Shutoff Canyon:** Below `38.6 μm` (half a human hair), complete short-range shutoff of `1/r²` gravity (`α = -1`, `G_eff(r) -> 0`) is currently unconstrained across the entire `7.5 μm` human red-blood-cell scale (including Eöt-Wash 2020's `λ = 7.1 μm, Δχ² = 3.3` wiggle, which `ICBT v2` tests at `135σ` at `4.2 K` and `4,806σ` at `45 mK`).
-   - **Upfront Push-to-Failure Cleanroom Cliffs:** `4-nuisance` large-gap self-calibration suppresses `±15 nm` coherent (`±169 nm` random RMS) asymmetric gold etching from a `1.57σ` bias down to `0.024σ` (`66×` cleaner); CMP roughness crashes mechanically (`2,490 nm`, `830×` above `3 nm` spec) before Casimir flexion reaches `0.05σ`; macroscopic patch potentials require `1,466 mV` (`293×` above `5 mV` Kelvin-nulled `AuPd`) to reach the `45 mK` JPA floor; and residual `⁴He` UHV halves `Q = 10⁷` only at `3.49 × 10⁻⁶ mbar` (`349,000×` above `10⁻¹¹ mbar` cryopumped UHV).
+Open reproducible 3D cylindrical Hankel–Bessel solvers, 6-vector condensed-matter & cleanroom failure-cliff audits, watertight `.stl` & MuJoCo MJCF physical twins, and **12 kernel-checked Lean 4.34.1 theorems (`0 sorryAx`)** probing short-range Yukawa and ghost-free gravitational softening below `38.6 μm` (**Gate 2** of the **ScubaRC 4-Gate Gravity Program**).
 
-## Quick Verification
+![ICBT v2 Engineering & Sub-50um Exclusion Master Sheet](cad/icbt_sub50um_engineering_and_exclusion_sheet.png)
+
+![ICBT v2 Cleanroom Failure Cliffs & Gravity-Shutoff Canyon](cad/icbt_v2_weakening_and_failure_cliffs.png)
+
+---
+
+## ScubaRC 4-Gate Gravitational Elimination Program
+
+| Program Component | Physical Scale | Primary Result | Lean 4 | Repository & Zenodo DOI |
+| :--- | :--- | :--- | :--- | :--- |
+| **Gate 1: Tabletop Big-$G$** | `6–15 cm`, $g_\oplus$ | Exotic $G(d,a,t)$ fails `LOOCV`/`LOIO`; $^{88}\mathrm{Sr}$ `MAGIA-4f` (`2.12–6.63 ppm`) | 13 decls | [`ScubaRC/codata-bigg-commutator-audit`](https://github.com/ScubaRC/codata-bigg-commutator-audit) · [`10.5281/zenodo.25665842`](https://doi.org/10.5281/zenodo.25665842) |
+| **Gate 2 (This Repo)** | `4.55–38.6 μm`, $g_\oplus$ | Cryogenic Iso-Casimir Bilayer (`ICBT v2`): $\|\alpha\|=1$ to `11.36 μm` (`4.2 K`) & `4.55 μm` (`45 mK`) | 12 thms | [`10.5281/zenodo.25672652`](https://doi.org/10.5281/zenodo.25672652) |
+| **Gate 3: Planetary $G(t)$** | `0.2–10 mHz`, $R_\oplus$ | `1,575` station-days EarthScope: $\|\delta G/G_0\| \le 2.75\times 10^{-17}$ (`20.2×` vs *PRL* **116**, 031102) | 6 thms | [`ScubaRC/planetary-am-carrier-gravimetry`](https://github.com/ScubaRC/planetary-am-carrier-gravimetry) · [`10.5281/zenodo.25672654`](https://doi.org/10.5281/zenodo.25672654) |
+| **Gate 4: Saddle & SPARC** | `0.25 m` Saddle → `149` Galaxies | Zero-param $a_0 = cH_0/2\pi$ (`0.1327 dex`; `0.1513` HI gas); `258,809 km` 3D AQUAL/QUMOND PDE (`SNR > 11,500`) | 8 thms | [`ScubaRC/cislunar-saddle-sparc-forensics`](https://github.com/ScubaRC/cislunar-saddle-sparc-forensics) · [`10.5281/zenodo.25677665`](https://doi.org/10.5281/zenodo.25677665) |
+| **Two-Boundary Synthesis** | `10⁻⁶ m` → `10²¹ m` | Ghost-Free $e^{-\ell_c^2\Box}$ UV softening ($\ell_c = 18.05\text{--}18.79\,\mu\mathrm{m}$, `8.6σ–133σ` in `ICBT v2`) + `<10⁻²²` UV–IR decoupling | 8 thms | [`ScubaRC/two-boundary-gravity-synthesis`](https://github.com/ScubaRC/two-boundary-gravity-synthesis) |
+
+---
+
+## Key Engineering & Physics Results (`ICBT v2`)
+
+1. **Six-Vector Condensed-Matter & Statistical Break-Test (`src/break_test_icbt_v1.py`):**
+   - *Sub-Attowatt Flux-SQUID + JPA Readout:* Eliminates optical cavity laser heating (`62.1 K` `Au` quench) via `< 0.05 aW` superconducting inductive flux pickup (`45 mK` conservative UHV operating point).
+   - *Varpula–Poutanen Eddy & Magnetic Johnson Suppression:* Enclosed top Type-I bulk `Ta` Meissner levitation cup (`440.1 mg` puck, $Q = 10^7$) + `85 nm` resistive `Au₀.₈Pd₀.₂` skins ($Q_{\mathrm{eddy}} = 7.4\times 10^{16}$, magnetic Johnson floor $1.27\times 10^{-23}\,\mathrm{N\cdot m/\sqrt{Hz}}$).
+   - *Mid-Ribbed Crash-Safe Isolation Window:* Clamps a `1.83 μm` `AuPd/Ta/Si₃N₄/AuPd` membrane at $g_1 = g_2 = 3.0\,\mu\mathrm{m}$ ($s_{\min} = 8.0\,\mu\mathrm{m}$, `5.9×` tilt margin at `25 μrad`, $\delta z_{\mathrm{CTE}} = 1.08\,\mathrm{am}$).
+2. **Projected `95% CL` Short-Range Reach & Upfront Cleanroom Failure Cliffs (`src/simulate_icbt_v2_hardened.py` & `src/audit_weakening_and_fab_cliffs.py`):**
+   - **`4.2 K` Liquid-Helium Stage (`0 dB` SQUID):** Crosses $|\alpha| = 1$ at **`11.36 μm`** (`4-nuisance` etch-calibrated) and Ghost-Free $\ell_c$ down to **`10.71 μm`** (testing the Two-Boundary `18.05–18.79 μm` prediction at `8.63σ–9.39σ`).
+   - **`45 mK` Dilution-Refrigerator Stage (`10 dB` JPA):** Crosses $|\alpha| = 1$ at **`4.55 μm`** (`4-nuisance` etch-calibrated) and Ghost-Free $\ell_c$ down to **`5.55 μm`** (`121.2σ–133.0σ` at `18.05–18.79 μm`), closing the sub-`38.6 μm` $G_{\mathrm{eff}} \to 0$ gravity-shutoff canyon across the `7.5 μm` red-blood-cell scale.
+   - **Self-Calibrating Cleanroom Tolerance:** `4-nuisance` large-gap (`40–120 μm`) profiling suppresses `±15 nm` coherent (`±169 nm` random RMS) asymmetric gold etching from `1.57σ` down to `0.024σ` (`66×` cleaner); macroscopic patch potentials require `1,466 mV` (`293×` above `5 mV` Kelvin-nulled `AuPd`) to reach the `45 mK` noise floor.
+
+---
+
+## One-Command Portable Reproduction
+
 ```bash
-# 1. Run 6-vector condensed-matter & statistical break-test on v1 -> v2
+# 1. Run 6-vector condensed-matter & statistical break-test (v1 -> v2):
 uv run src/break_test_icbt_v1.py
 
-# 2. Run converged 3D cylindrical Hankel-Bessel + 2-nuisance profile-Fisher solver (ICBT v2)
+# 2. Run converged 2,400-node 3D cylindrical Hankel-Bessel solver:
 uv run src/simulate_icbt_v2_hardened.py
 
-# 3. Run upfront G_eff->0 gravity-shutoff & push-to-failure cleanroom cliff audit + plot
+# 3. Run G_eff -> 0 gravity-shutoff & push-to-failure cleanroom cliff audit + plot:
 uv run src/audit_weakening_and_fab_cliffs.py
 uv run src/render_icbt_failure_cliffs.py
 
-# 4. Kernel-check all 12 formal theorems in Lean 4.34.1 (0 sorryAx)
+# 4. Kernel-check all 12 formal theorems in Lean 4.34.1 (0 sorryAx):
 lean lean/IsoCasimirTwinTheorems.lean
+```
+
+---
+
+## Citation (BibTeX)
+
+```bibtex
+@software{herbin_2026_25672652,
+  author       = {Herbin, Timothy E.},
+  title        = {{Hardened Iso-Casimir Bilayer Subsurface Twin (ICBT v2) — Sub-50 um Yukawa Gravity Verification Suite}},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.25672652},
+  url          = {https://doi.org/10.5281/zenodo.25672652}
+}
 ```

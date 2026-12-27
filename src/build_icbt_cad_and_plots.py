@@ -33,8 +33,10 @@ import mujoco
 import numpy as np
 import trimesh
 
-BASE_DIR = Path("/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a")
-SCRATCH_DIR = BASE_DIR / "scratch" / "iso_casimir_twin"
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCRATCH_DIR = REPO_ROOT / "data"
+CAD_DIR = REPO_ROOT / "cad"
+MJCF_DIR = REPO_ROOT / "mjcf"
 
 # Real physical densities (kg/m^3)
 RHO_SAPPHIRE = 3980.0
@@ -325,8 +327,8 @@ def build_mjcf_and_stl_pair() -> dict:
 
         # Export combined watertight STL assembly in millimeters (concatenating closed 2-manifold solids)
         combined_stl = trimesh.util.concatenate(stl_parts_mm)
-        stl_out_path = BASE_DIR / "magia_4f_bigg_release" / "cad" / f"{model_name}_mm.stl"
-        stl_scratch_path = cad_out_dir / f"{model_name}_mm.stl"
+        stl_scratch_path = CAD_DIR / f"{model_name}_mm.stl"
+        CAD_DIR.mkdir(parents=True, exist_ok=True)
         combined_stl.export(stl_scratch_path)
         all_parts_watertight = all(bool(p.is_watertight) for p in stl_parts_mm)
 
@@ -777,7 +779,7 @@ def render_4panel_master_sheet(cad_summary: dict) -> Path:
     ax_d.grid(True, which="both", linestyle=":", alpha=0.45)
     ax_d.legend(loc="upper right", fontsize=7.4, framealpha=0.93)
 
-    out_png = BASE_DIR / "icbt_sub50um_engineering_and_exclusion_sheet.png"
+    out_png = CAD_DIR / "icbt_v1_initial_engineering_sheet.png"
     fig.savefig(out_png, dpi=220)
     plt.close(fig)
     return out_png
