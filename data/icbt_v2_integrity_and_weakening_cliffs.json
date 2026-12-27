@@ -1,0 +1,301 @@
+{
+  "gravity_weakening_and_shutoff_audit": {
+    "exact_shutoff_blind_cliff_today_um": 38.6,
+    "eotwash_2020_7p1um_wiggle_test": {
+      "lambda_um": 7.1,
+      "eotwash_delta_chi2": 3.3,
+      "implied_candidate_abs_alpha": 280.0,
+      "icbt_v2_4p2K_95CL_limit": 4.0521,
+      "icbt_v2_45mK_95CL_limit": 0.11418,
+      "icbt_v2_4p2K_SNR": 135.4,
+      "icbt_v2_45mK_SNR": 4806.5
+    },
+    "scale_by_scale_weakening_scoreboard": [
+      {
+        "landmark": "Human Hair Width (75 um)",
+        "scale_um": 75.0,
+        "world_best_abs_alpha_95": 0.19,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": true,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.8602,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.99799,
+        "icbt_v2_4p2K_abs_alpha_95": 0.0682,
+        "icbt_v2_45mK_abs_alpha_95": 0.00274,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 715.8
+      },
+      {
+        "landmark": "Eot-Wash 2020 Limit (38.6 um)",
+        "scale_um": 38.6,
+        "world_best_abs_alpha_95": 1.0,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.2642,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.99721,
+        "icbt_v2_4p2K_abs_alpha_95": 0.09881,
+        "icbt_v2_45mK_abs_alpha_95": 0.0038,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 516.5
+      },
+      {
+        "landmark": "White Blood Cell (15 um)",
+        "scale_um": 15.0,
+        "world_best_abs_alpha_95": 15.0,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.0,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.98876,
+        "icbt_v2_4p2K_abs_alpha_95": 0.45501,
+        "icbt_v2_45mK_abs_alpha_95": 0.01528,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 128.3
+      },
+      {
+        "landmark": "ICBT v2 4.2K Crossover (10.97 um)",
+        "scale_um": 10.97,
+        "world_best_abs_alpha_95": 60.8043,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.0,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.97695,
+        "icbt_v2_4p2K_abs_alpha_95": 0.99995,
+        "icbt_v2_45mK_abs_alpha_95": 0.03133,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 62.6
+      },
+      {
+        "landmark": "Human Red Blood Cell (7.5 um)",
+        "scale_um": 7.5,
+        "world_best_abs_alpha_95": 310.0,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.0,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.93024,
+        "icbt_v2_4p2K_abs_alpha_95": 3.31803,
+        "icbt_v2_45mK_abs_alpha_95": 0.09482,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 20.7
+      },
+      {
+        "landmark": "Eot-Wash 2020 Wiggle Site (7.1 um)",
+        "scale_um": 7.1,
+        "world_best_abs_alpha_95": 380.0,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.0,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.91599,
+        "icbt_v2_4p2K_abs_alpha_95": 4.05212,
+        "icbt_v2_45mK_abs_alpha_95": 0.11418,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 17.2
+      },
+      {
+        "landmark": "ICBT v2 45mK Crossover (4.18 um)",
+        "scale_um": 4.18,
+        "world_best_abs_alpha_95": 3800.0,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.0,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.26328,
+        "icbt_v2_4p2K_abs_alpha_95": 41.84391,
+        "icbt_v2_45mK_abs_alpha_95": 1.0013,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 2.0
+      },
+      {
+        "landmark": "E. coli Bacterium (2.0 um)",
+        "scale_um": 2.0,
+        "world_best_abs_alpha_95": 65000.0,
+        "can_today_detect_complete_gravity_shutoff_alpha_minus1": false,
+        "min_allowed_Geff_over_Ginf_today_at_r_eq_lambda": 0.0,
+        "min_allowed_Geff_over_Ginf_ICBT45mK_at_r_eq_lambda": 0.0,
+        "icbt_v2_4p2K_abs_alpha_95": 3964.44082,
+        "icbt_v2_45mK_abs_alpha_95": 63.43778,
+        "icbt_v2_45mK_SNR_on_complete_shutoff_alpha_minus1": 0.0
+      }
+    ]
+  },
+  "push_to_failure_cliffs": {
+    "cliff_A_cmp_topography_nm": {
+      "casimir_flexion_reaches_1sigma_before_3000nm_crash": false,
+      "torque_ratio_at_15nm_cmp": 2.221e-06,
+      "torque_ratio_at_1500nm_half_gap": 0.02221,
+      "mechanical_touchdown_cliff_nm": 2490.0,
+      "standard_cmp_spec_nm": 3.0,
+      "safety_margin_x": 830.0,
+      "sweep": [
+        {
+          "cmp_step_height_nm": 3.0,
+          "window_flexion_attometers": 1.3239,
+          "leaked_casimir_torque_48w_Nm": 2.355e-28,
+          "ratio_to_step_noise_sigma": 8.883e-08
+        },
+        {
+          "cmp_step_height_nm": 15.0,
+          "window_flexion_attometers": 6.6194,
+          "leaked_casimir_torque_48w_Nm": 5.888e-27,
+          "ratio_to_step_noise_sigma": 2.221e-06
+        },
+        {
+          "cmp_step_height_nm": 50.0,
+          "window_flexion_attometers": 22.0647,
+          "leaked_casimir_torque_48w_Nm": 6.542e-26,
+          "ratio_to_step_noise_sigma": 2.467e-05
+        },
+        {
+          "cmp_step_height_nm": 150.0,
+          "window_flexion_attometers": 66.1941,
+          "leaked_casimir_torque_48w_Nm": 5.888e-25,
+          "ratio_to_step_noise_sigma": 0.0002221
+        },
+        {
+          "cmp_step_height_nm": 500.0,
+          "window_flexion_attometers": 220.6469,
+          "leaked_casimir_torque_48w_Nm": 6.542e-24,
+          "ratio_to_step_noise_sigma": 0.002467
+        },
+        {
+          "cmp_step_height_nm": 1500.0,
+          "window_flexion_attometers": 661.9406,
+          "leaked_casimir_torque_48w_Nm": 5.888e-23,
+          "ratio_to_step_noise_sigma": 0.02221
+        },
+        {
+          "cmp_step_height_nm": 2900.0,
+          "window_flexion_attometers": 1279.7519,
+          "leaked_casimir_torque_48w_Nm": 2.201e-22,
+          "ratio_to_step_noise_sigma": 0.083
+        }
+      ]
+    },
+    "cliff_B_patch_potentials_mV": {
+      "macro_asymmetry_failure_cliff_mV": 1465.5,
+      "standard_kelvin_nulled_AuPd_mV": 5.0,
+      "voltage_safety_margin_x": 293.1,
+      "noise_power_safety_margin_at_5mV_x": 7379608406.1,
+      "sweep": [
+        {
+          "macro_patch_asymmetry_mV": 2.0,
+          "macro_patch_vibration_ASD_Nm_rtHz": 2.068e-24,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 9.191e-27,
+          "ratio_macro_to_45mK_total_ASD": 0.0
+        },
+        {
+          "macro_patch_asymmetry_mV": 5.0,
+          "macro_patch_vibration_ASD_Nm_rtHz": 1.292e-23,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 5.744e-26,
+          "ratio_macro_to_45mK_total_ASD": 0.0
+        },
+        {
+          "macro_patch_asymmetry_mV": 15.0,
+          "macro_patch_vibration_ASD_Nm_rtHz": 1.163e-22,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 5.17e-25,
+          "ratio_macro_to_45mK_total_ASD": 0.0001
+        },
+        {
+          "macro_patch_asymmetry_mV": 50.0,
+          "macro_patch_vibration_ASD_Nm_rtHz": 1.292e-21,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 5.744e-24,
+          "ratio_macro_to_45mK_total_ASD": 0.0012
+        },
+        {
+          "macro_patch_asymmetry_mV": 150.0,
+          "macro_patch_vibration_ASD_Nm_rtHz": 1.163e-20,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 5.17e-23,
+          "ratio_macro_to_45mK_total_ASD": 0.0105
+        },
+        {
+          "macro_patch_asymmetry_mV": 1465.5,
+          "macro_patch_vibration_ASD_Nm_rtHz": 1.11e-18,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 4.935e-21,
+          "ratio_macro_to_45mK_total_ASD": 1.0
+        },
+        {
+          "macro_patch_asymmetry_mV": 1500.0,
+          "macro_patch_vibration_ASD_Nm_rtHz": 1.163e-18,
+          "grain_200nm_patch_vibration_ASD_Nm_rtHz": 5.17e-21,
+          "ratio_macro_to_45mK_total_ASD": 1.0477
+        }
+      ]
+    },
+    "cliff_C_bilayer_etch_mismatch_nm": {
+      "unprofiled_2nuisance_coherent_cliff_nm": 15.0,
+      "self_calibrated_4nuisance_coherent_cliff_nm": null,
+      "alpha95_at_7p5um_2nuisance": 0.09474,
+      "alpha95_at_7p5um_4nuisance_with_etch_selfcal": 0.16197,
+      "reach_penalty_for_profiling_etch_leak_x": 1.71,
+      "sweep": [
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 0.5,
+          "equivalent_400trench_random_etch_rms_nm": 5.6,
+          "unprofiled_2nuisance_bias_over_sigma": 0.0523,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.0008
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 2.0,
+          "equivalent_400trench_random_etch_rms_nm": 22.6,
+          "unprofiled_2nuisance_bias_over_sigma": 0.2093,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.0031
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 5.0,
+          "equivalent_400trench_random_etch_rms_nm": 56.4,
+          "unprofiled_2nuisance_bias_over_sigma": 0.5234,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.0079
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 15.0,
+          "equivalent_400trench_random_etch_rms_nm": 169.3,
+          "unprofiled_2nuisance_bias_over_sigma": 1.5716,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.0236
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 50.0,
+          "equivalent_400trench_random_etch_rms_nm": 564.2,
+          "unprofiled_2nuisance_bias_over_sigma": 5.2556,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.0786
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 150.0,
+          "equivalent_400trench_random_etch_rms_nm": 1692.6,
+          "unprofiled_2nuisance_bias_over_sigma": 15.9115,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.2362
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 300.0,
+          "equivalent_400trench_random_etch_rms_nm": 3385.1,
+          "unprofiled_2nuisance_bias_over_sigma": 32.2542,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.4732
+        },
+        {
+          "coherent_200th_harmonic_etch_mismatch_nm": 600.0,
+          "equivalent_400trench_random_etch_rms_nm": 6770.3,
+          "unprofiled_2nuisance_bias_over_sigma": 66.2148,
+          "self_calibrated_4nuisance_bias_over_sigma": 0.9491
+        }
+      ]
+    },
+    "cliff_D_residual_uhv_pressure_mbar": {
+      "Q_halving_cliff_mbar": 3.486e-06,
+      "cryopumped_45mK_uhv_mbar": 1e-11,
+      "pressure_safety_margin_x": 349000.0,
+      "sweep": [
+        {
+          "residual_He4_pressure_mbar": 1e-11,
+          "Q_gas": 3486000000000.0,
+          "Q_total": 10000000.0
+        },
+        {
+          "residual_He4_pressure_mbar": 1e-09,
+          "Q_gas": 34860000000.0,
+          "Q_total": 9997000.0
+        },
+        {
+          "residual_He4_pressure_mbar": 1e-07,
+          "Q_gas": 348600000.0,
+          "Q_total": 9721000.0
+        },
+        {
+          "residual_He4_pressure_mbar": 3.486e-06,
+          "Q_gas": 10000000.0,
+          "Q_total": 5000000.0
+        },
+        {
+          "residual_He4_pressure_mbar": 0.0001,
+          "Q_gas": 348600.0,
+          "Q_total": 336800.0
+        }
+      ]
+    }
+  },
+  "self_calibrated_4nuisance_crossovers_um": {
+    "v2_stage1_4K_unsqueezed": 11.36,
+    "v2_stage2_45mK_10dB_JPA_squeezed": 4.55
+  }
+}

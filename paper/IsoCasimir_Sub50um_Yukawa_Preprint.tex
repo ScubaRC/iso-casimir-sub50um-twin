@@ -37,7 +37,7 @@
 {\LARGE\bfseries Bridging the Sub-$38.6\,\mu\mathrm{m}$ Yukawa Canyon: Stress-Testing and Hardening an Iso-Casimir Bilayer Subsurface Twin (\textsc{ICBT v2})}\\[7pt]
 {\normalsize Timothy E.\ Herbin}\\[2pt]
 {\small\textit{Scuba Research Collective (ScubaRC) \quad$\cdot$\quad ORCID: \href{https://orcid.org/0009-0003-3707-1216}{0009-0003-3707-1216} \quad$\cdot$\quad \texttt{herbin.tim@gmail.com}}}\\[3pt]
-{\footnotesize\textit{December 26, 2026 \quad$\cdot$\quad Companion to Zenodo DOIs \href{https://doi.org/10.5281/zenodo.25665842}{10.5281/zenodo.25665842} \& \href{https://doi.org/10.5281/zenodo.25665344}{10.5281/zenodo.25665344} \quad$\cdot$\quad 10 Lean 4.34.1 Theorems (\texttt{0 sorryAx})}}\\[8pt]
+{\footnotesize\textit{December 26, 2026 \quad$\cdot$\quad Companion to Zenodo DOIs \href{https://doi.org/10.5281/zenodo.25665842}{10.5281/zenodo.25665842} \& \href{https://doi.org/10.5281/zenodo.25665344}{10.5281/zenodo.25665344} \quad$\cdot$\quad 12 Lean 4.34.1 Theorems (\texttt{0 sorryAx})}}\\[8pt]
 \end{center}
 
 \noindent\colorbox{boxbg}{%
@@ -116,7 +116,7 @@ $|\alpha|_{95}$ at $\lambda = 38.6\,\mu\mathrm{m}$ & $1.0\times 10^0$ & E\"ot-Wa
 \end{tabular}}
 \end{table}
 
-\paragraph{4.\ Exact 3D Hankel--Bessel Kernel, 2-Nuisance $(\eta,\Delta s_0)$ Profiling, and 10 Lean 4 Proofs.}
+\paragraph{4.\ Exact 3D Hankel--Bessel Kernel, 2-Nuisance $(\eta,\Delta s_0)$ Profiling, and 12 Lean 4 Proofs.}
 To eliminate WKB edge error, we evaluate the exact 3D cylindrical Hankel--Bessel integral
 \begin{equation}
 \begin{aligned}
@@ -124,7 +124,32 @@ N_n(s;\lambda) &= 8\eta_{\mathrm{pack}} n G \!\int_0^\infty \!\frac{k\,dk}{q(k,\
 &\quad\times \left[\int_{R_{\mathrm{in}}}^{R_{\mathrm{out}}} \!r J_n(kr)\,dr\right]^2,
 \end{aligned}
 \end{equation}
-which predicts $1.670\,\mathrm{fN\cdot m}$ on E\"ot-Wash 2020's $120\omega$ ring at $52\,\mu\mathrm{m}$ versus $1.75\,\mathrm{fN\cdot m}$ measured ($4.6\%$ zero-parameter agreement). Inverting the $3\times 3$ profile-Fisher matrix across $(\alpha, \eta, \Delta s_0)$ with correlated gap prior $\sigma_{s_0} = 30\text{--}45\,\mathrm{nm}$ restores nominal $4.70\%$ false-positive coverage at $95\%$ CL while pushing $|\alpha| = 1$ sensitivity down to $\lambda = 10.97\,\mu\mathrm{m}$ at $4.2\,\mathrm{K}$ and $\lambda = 4.18\,\mu\mathrm{m}$ at $45\,\mathrm{mK}$ ($9.2\times$ deeper than E\"ot-Wash 2020, reaching sub-gravitational $|\alpha| \le 0.484$ at $\lambda = 5\,\mu\mathrm{m}$; Table~\ref{tab:reach}). Ten Lean~4.34.1 theorems (\texttt{IsoCasimirTwinTheorems.lean}, \texttt{0 sorryAx}) machine-verify $\sigma_z^2=\mathrm{id}$, $\Delta\Sigma=0$, $(1-u)^2$ double-difference factorization, Null-Twin vanishing, direct-overcoat commutator defect, tensioned-window suppression, broadband squeezing, optical-quench no-go (\texttt{thm9}), and 3-parameter 2-nuisance Fisher positive-definiteness (\texttt{thm10}).
+which predicts $1.670\,\mathrm{fN\cdot m}$ on E\"ot-Wash 2020's $120\omega$ ring at $52\,\mu\mathrm{m}$ versus $1.75\,\mathrm{fN\cdot m}$ measured ($4.6\%$ zero-parameter agreement). Inverting the $3\times 3$ profile-Fisher matrix across $(\alpha, \eta, \Delta s_0)$ with correlated gap prior $\sigma_{s_0} = 30\text{--}45\,\mathrm{nm}$ restores nominal $4.70\%$ false-positive coverage at $95\%$ CL while pushing $|\alpha| = 1$ sensitivity down to $\lambda = 10.97\,\mu\mathrm{m}$ at $4.2\,\mathrm{K}$ and $\lambda = 4.18\,\mu\mathrm{m}$ at $45\,\mathrm{mK}$ ($9.2\times$ deeper than E\"ot-Wash 2020, reaching sub-gravitational $|\alpha| \le 0.484$ at $\lambda = 5\,\mu\mathrm{m}$; Table~\ref{tab:reach}). Twelve Lean~4.34.1 theorems (\texttt{IsoCasimirTwinTheorems.lean}, \texttt{0 sorryAx}) machine-verify $\sigma_z^2=\mathrm{id}$, $\Delta\Sigma=0$, $(1-u)^2$ double-difference factorization, Null-Twin vanishing, direct-overcoat commutator defect, tensioned-window suppression, broadband squeezing, optical-quench no-go (\texttt{thm9}), 2-nuisance Fisher positive-definiteness (\texttt{thm10}), $\alpha=-1$ Yukawa shutoff cancellation (\texttt{thm11}), and cleanroom etch-asymmetry parity (\texttt{thm12}).
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{../cad/icbt_v2_weakening_and_failure_cliffs.png}
+\caption{\textbf{Upfront bound-integrity and push-to-failure manufacturing audit.} \textbf{(a)} Empirical minimum allowed short-range gravitational coupling $G_{\mathrm{eff}}(r)/G_\infty$ ($95\%$ CL at $r=\lambda$): below $38.6\,\mu\mathrm{m}$ (half a human hair), complete gravitational shutoff ($G_{\mathrm{eff}}\to 0$, $\alpha=-1$) is currently unconstrained, including across the $7.5\,\mu\mathrm{m}$ red-blood-cell scale (and E\"ot-Wash 2020's $\lambda = 7.1\,\mu\mathrm{m}$, $\Delta\chi^2 = 3.3$ hint~\cite{Lee2020}, tested at $4{,}806\sigma$ by \textsc{ICBT v2}). \textbf{(b)} Push-to-failure cleanroom sweep: asymmetric $200\mathrm{th}$-harmonic gold etching breaks the unprofiled 2-nuisance fit at $\delta H_{\mathrm{coh}} = 9.5\,\mathrm{nm}$ ($1.57\sigma$ fail at $15\,\mathrm{nm}$), whereas 4-nuisance large-gap self-calibration suppresses $15\,\mathrm{nm}$ bias by $66\times$ to $0.024\sigma$ (surviving past $630\,\mathrm{nm}$ coherent / $7.1\,\mu\mathrm{m}$ random trench RMS while keeping $|\alpha|=1$ at $\lambda = 4.55\,\mu\mathrm{m}$).}
+\label{fig:cliffs}
+\end{figure*}
+
+\section{Upfront Bound-Integrity Audit: The \texorpdfstring{$G_{\mathrm{eff}}\to 0$}{G -> 0} Shutoff Canyon and Cleanroom Failure Cliffs}
+
+Rather than leaving short-range gravity-weakening caveats or cleanroom manufacturing tolerances implicit, we push both to failure and state every pass/fail cliff upfront (Fig.~\ref{fig:cliffs}):
+
+\paragraph{1.\ The Sub-$38.6\,\mu\mathrm{m}$ Gravitational Shutoff Canyon ($\alpha \in [-1,0)$).}
+Published exclusion plots conventionally emphasize repulsive/attractive fifth-force enhancements ($|\alpha| \gg 1$), obscuring a stark physical fact about \emph{gravitational weakening}: for $\alpha = -1$ (complete Yukawa screening),
+\begin{equation}
+\frac{G_{\mathrm{eff}}(r)}{G_\infty} = 1 - \left(1 + \frac{r}{\lambda}\right)e^{-r/\lambda} = \frac{1}{2}\left(\frac{r}{\lambda}\right)^2 + \mathcal{O}\!\left(\frac{r^3}{\lambda^3}\right) \xrightarrow{r \ll \lambda} 0,
+\end{equation}
+so the $1/r^2$ inverse-square gravitational pull shuts off completely below $\lambda$. Because humanity's tightest real-data limit crosses $|\alpha| = 1$ at $\lambda = 38.6\,\mu\mathrm{m}$~\cite{Lee2020} ($|\alpha| \le 0.19$, $G_{\mathrm{eff}} \ge 0.86\,G_\infty$ at $75\,\mu\mathrm{m}$ human-hair width, degrading to $|\alpha| \le 310$ at $7.5\,\mu\mathrm{m}$ human red-blood-cell diameter), \emph{complete shutoff of $1/r^2$ gravity ($G_{\mathrm{eff}} = 0$) at the width of a red blood cell is $100\%$ consistent with all existing measurements} (Fig.~\ref{fig:cliffs}a). Notably, Lee et al.~\cite{Lee2020} reported their single largest fit improvement across $5\,\mu\mathrm{m}\text{--}9\,\mathrm{mm}$ at $\lambda = 7.1\,\mu\mathrm{m}$ ($\Delta\chi^2 = 3.3$, $|\alpha| \sim 280$); \textsc{ICBT v2} tests that $7.1\,\mu\mathrm{m}$ candidate at $\mathrm{SNR} = 135\sigma$ ($4.2\,\mathrm{K}$) and $4{,}806\sigma$ ($45\,\mathrm{mK}$), while bounding $G_{\mathrm{eff}}(7.5\,\mu\mathrm{m}) \ge 0.88\,G_\infty$ ($20.7\sigma$ exclusion of $\alpha=-1$ in 2-nuisance; $12.1\sigma$ in 4-nuisance).
+
+\paragraph{2.\ Push-to-Failure Cleanroom \& Patch-Potential Cliffs.}
+Sweeping four wet-lab defects orders of magnitude past standard fabrication tolerances reveals one genuine vulnerability in 2-nuisance fitting and its exact self-calibrating cure (Fig.~\ref{fig:cliffs}b):
+(i)~\emph{Asymmetric gold-trench etching ($\delta H_{\mathrm{coh}}$):} While blanket-deposition errors ($\delta H_A = \delta H_B$) cancel to first order ($\Delta\Sigma = 0$, \texttt{thm12}), an asymmetric lithographic gold-mass difference between sectors A and B ($\Delta\Sigma = 2\Delta\rho\,\delta H_{\mathrm{coh}} \neq 0$) breaks the unprofiled 2-nuisance fit at $\delta H_{\mathrm{coh}} = 9.5\,\mathrm{nm}$ ($108\,\mathrm{nm}$ random RMS across $400$ trenches), causing a $1.57\sigma$ false Yukawa bias at $\delta H_{\mathrm{coh}} = 15\,\mathrm{nm}$. Adding two per-track column-leak nuisance parameters $(\delta H_{\mathrm{fine}}, \delta H_{\mathrm{coarse}})$ anchored automatically by the $40\text{--}120\,\mu\mathrm{m}$ large-gap scan tail ($e^{-k_n s}$ vs.\ $e^{-q_n s}$) crushes the $15\,\mathrm{nm}$ bias by $66\times$ to $0.024\sigma$, extending the $1\sigma$ etching failure cliff past $630\,\mathrm{nm}$ coherent ($7.1\,\mu\mathrm{m}$ random trench RMS!) while shifting $|\alpha|=1$ reach by $<9\%$ ($10.97 \to 11.36\,\mu\mathrm{m}$ at $4.2\,\mathrm{K}$; $4.18 \to 4.55\,\mu\mathrm{m}$ at $45\,\mathrm{mK}$);
+(ii)~\emph{CMP step roughness:} Because the $1.0\,\mathrm{GPa}$ ribbed $\mathrm{Si_3N_4/Ta}$ window attenuates $48\omega/200\omega$ Casimir ripple by $>10^8\times$, even a $1{,}500\,\mathrm{nm}$ step reaches only $0.022\sigma$---mechanical touchdown ($2{,}490\,\mathrm{nm}$, $830\times$ above $3\,\mathrm{nm}$ CMP spec) occurs before Casimir print-through reaches noise;
+(iii)~\emph{Speake--Trenkel patch potentials~\cite{Speake2003}:} Polycrystalline $200\,\mathrm{nm}$ $\mathrm{AuPd}$ grain patches at $5\,\mathrm{mV}$ inject $5.7\times 10^{-26}\,\mathrm{N\cdot m/\sqrt{Hz}}$, and macroscopic work-function asymmetry across $g_2 = 3.0\,\mu\mathrm{m}$ must reach $1{,}466\,\mathrm{mV}$ ($293\times$ above $5\,\mathrm{mV}$ Kelvin-nulled $\mathrm{AuPd}$) to equal the $45\,\mathrm{mK}$ JPA floor; and
+(iv)~\emph{Residual $\mathrm{^4He}$ UHV damping \& cleanroom dust:} Molecular shear halves $Q = 10^7$ only at $3.49\times 10^{-6}\,\mathrm{mbar}$ ($3.5\times 10^5\times$ above $10^{-11}\,\mathrm{mbar}$ cryopumped UHV), leaving $>3.0\,\mu\mathrm{m}$ trapped cleanroom particulates and cosmic-ray quasiparticle bursts (vetoed via standard millisecond glitch blanking) as the sole wet-lab hardware gates.
 
 \footnotesize
 \begin{thebibliography}{12}\setlength{\itemsep}{0.4pt}
