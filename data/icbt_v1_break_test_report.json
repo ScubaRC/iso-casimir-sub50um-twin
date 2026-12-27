@@ -1,0 +1,135 @@
+{
+  "attack1_thermal_quench": {
+    "VERDICT_V1": "FATAL_FAIL_QUENCH",
+    "max_radiative_cooling_at_20mK_metal_W": 7.527475502677753e-20,
+    "max_radiative_cooling_at_20mK_blackrim_W": 9.409344378347193e-19,
+    "v1_optical_input_power_needed_W": 6.450129366184786e-08,
+    "v1_intracavity_circulating_power_W": 0.0010265699722105026,
+    "v1_absorbed_power_Au_mirror_W": 1.0265699722105026e-05,
+    "v1_absorbed_power_1ppm_supermirror_W": 1.0265699722105026e-09,
+    "v1_T_eq_Au_mirror_K": 62.146,
+    "v1_T_eq_1ppm_supermirror_K": 3.305,
+    "niobium_Tc_K": 9.2,
+    "v1_quenches_niobium_with_Au_mirror": true,
+    "nfrht_power_from_80mK_window_W": 5.3514295286501726e-15,
+    "v2_squid_flux_plus_22mK_window_T_eq_K": 0.0411
+  },
+  "attack2_magnetic_johnson_eddy": {
+    "VERDICT_V1": "PASS",
+    "required_B_lev_mT": 5.647,
+    "v1_rim_coil_B_stray_mT": 0.35,
+    "v1_Q_eddy_limit_in_cryo_Au": 2900032.6545264293,
+    "v1_assumed_Q": 50000000.0,
+    "v1_Q_shortfall_factor": 17.24118517147005,
+    "v1_magnetic_johnson_ASD_Nm_rtHz": 1.2460958874982936e-18,
+    "v1_nb_thinfilm_vortex_Q_ceiling": 800000.0,
+    "v2_top_confined_AuPd_Q_eddy": 4.597404708205134e+16,
+    "v2_magnetic_johnson_ASD_Nm_rtHz": 1.3996245013071185e-23
+  },
+  "attack3_tilt_crash_and_runout": {
+    "VERDICT_V1": "FAIL_CLEARANCE_AND_RUNOUT",
+    "v1_stated_150urad_2body_excursion_um": 2.295,
+    "v1_g1_gap_um": 2.0,
+    "v1_crashes_at_stated_150urad_spec": true,
+    "v1_spindle_impulse_48w_pressure_Pa": 5.815108870481348e-10,
+    "v1_spindle_impulse_48w_leak_torque_Nm": 8.15875895594573e-27,
+    "v1_spindle_impulse_200w_leak_torque_Nm": 3.044733195983231e-29,
+    "v2_ribbed_3p2um_gap_48w_leak_torque_Nm": 1.53123865626772e-28
+  },
+  "attack4_exact_hankel_vs_wkb": {
+    "comparisons": [
+      {
+        "case": "Fine_200w_Newtonian_s7um",
+        "wkb_Nm": 3.7445515129135477e-19,
+        "exact_hankel_Nm": 3.729121161825665e-19,
+        "exact_over_wkb_ratio": 0.9959,
+        "wkb_overestimate_pct": 0.41
+      },
+      {
+        "case": "Coarse_48w_Newtonian_s7um",
+        "wkb_Nm": 6.7648935433292445e-19,
+        "exact_hankel_Nm": 6.887544371986511e-19,
+        "exact_over_wkb_ratio": 1.0181,
+        "wkb_overestimate_pct": -1.78
+      },
+      {
+        "case": "Coarse_48w_Newtonian_s80um",
+        "wkb_Nm": 4.515923595802483e-19,
+        "exact_hankel_Nm": 4.450321759350469e-19,
+        "exact_over_wkb_ratio": 0.9855,
+        "wkb_overestimate_pct": 1.47
+      },
+      {
+        "case": "Fine_200w_Yukawa_2um_s7um",
+        "wkb_Nm": 1.0686981065106825e-22,
+        "exact_hankel_Nm": 1.9239998434392507e-22,
+        "exact_over_wkb_ratio": 1.8003,
+        "wkb_overestimate_pct": -44.45
+      },
+      {
+        "case": "Fine_200w_Yukawa_5um_s7um",
+        "wkb_Nm": 1.1351295351985174e-20,
+        "exact_hankel_Nm": 9.16804896354629e-21,
+        "exact_over_wkb_ratio": 0.8077,
+        "wkb_overestimate_pct": 23.81
+      },
+      {
+        "case": "Coarse_48w_Yukawa_30um_s7um",
+        "wkb_Nm": 5.905275486492837e-19,
+        "exact_hankel_Nm": 5.808687594852377e-19,
+        "exact_over_wkb_ratio": 0.9836,
+        "wkb_overestimate_pct": 1.66
+      }
+    ]
+  },
+  "attack5_6_correlated_s0_false_positives": {
+    "VERDICT_V1": "PASS",
+    "false_positive_rate_95CL_v1_unprofiled_s0": 0.0922,
+    "false_positive_rate_95CL_v2_profiled_s0": 0.047,
+    "expected_nominal_95CL_fp_rate": 0.05,
+    "degradation_table": [
+      {
+        "lambda_um": 2.0,
+        "alpha95_1nuis_v1": 13.495141457596104,
+        "alpha95_2nuis_with_s0": 14.796677733487531,
+        "degradation_factor": 1.096
+      },
+      {
+        "lambda_um": 5.0,
+        "alpha95_1nuis_v1": 0.10643716571043621,
+        "alpha95_2nuis_with_s0": 0.1259126203298742,
+        "degradation_factor": 1.183
+      },
+      {
+        "lambda_um": 10.0,
+        "alpha95_1nuis_v1": 0.011171044989954233,
+        "alpha95_2nuis_with_s0": 0.01361305112286312,
+        "degradation_factor": 1.219
+      },
+      {
+        "lambda_um": 20.0,
+        "alpha95_1nuis_v1": 0.0032183809879050215,
+        "alpha95_2nuis_with_s0": 0.0035573376259655453,
+        "degradation_factor": 1.105
+      },
+      {
+        "lambda_um": 30.0,
+        "alpha95_1nuis_v1": 0.002099135943769811,
+        "alpha95_2nuis_with_s0": 0.0021833573495592816,
+        "degradation_factor": 1.04
+      },
+      {
+        "lambda_um": 38.6,
+        "alpha95_1nuis_v1": 0.0017785798520707774,
+        "alpha95_2nuis_with_s0": 0.0018131397821353134,
+        "degradation_factor": 1.019
+      },
+      {
+        "lambda_um": 60.0,
+        "alpha95_1nuis_v1": 0.001571610695694815,
+        "alpha95_2nuis_with_s0": 0.0015799207739732885,
+        "degradation_factor": 1.005
+      }
+    ]
+  }
+}

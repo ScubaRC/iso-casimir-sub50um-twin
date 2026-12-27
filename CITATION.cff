@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this hardware design, physics solver, CAD assembly, or Lean 4 formalization, please cite it as below."
+title: "Bridging the Sub-38.6 um Yukawa Canyon: Stress-Testing and Hardening an Iso-Casimir Bilayer Subsurface Twin (ICBT v2)"
+version: 1.0.0
+date-released: 2026-12-26
+license: MIT
+authors:
+  - family-names: "Herbin"
+    given-names: "Timothy E."
+    orcid: "https://orcid.org/0009-0003-3707-1216"
+    affiliation: "Scuba Research Collective (ScubaRC)"
+keywords:
+  - gravitation
+  - Yukawa fifth force
+  - inverse-square law
+  - Casimir effect
+  - superconducting levitation
+  - SQUID
+  - MuJoCo CAD
+  - Lean 4

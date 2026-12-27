@@ -1,0 +1,24 @@
+{
+  "bilayer_twin": {
+    "model_name": "icbt_bilayer_twin_apparatus",
+    "xml_path": "/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin/cad_assets/icbt_bilayer_twin_apparatus/model.xml",
+    "stl_path": "/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin/cad_assets/icbt_bilayer_twin_apparatus_mm.stl",
+    "all_solid_parts_watertight": true,
+    "stl_face_count": 6592,
+    "total_assembly_mass_g": 27.43347,
+    "rotor_mass_g": 3.8191,
+    "puck_mass_g": 5.25076,
+    "max_internal_contacts_360deg": 0
+  },
+  "null_twin": {
+    "model_name": "icbt_null_twin_apparatus",
+    "xml_path": "/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin/cad_assets/icbt_null_twin_apparatus/model.xml",
+    "stl_path": "/root/.gemini/antigravity/brain/ab3a1253-d3f8-4391-a963-5dfa361bc31a/scratch/iso_casimir_twin/cad_assets/icbt_null_twin_apparatus_mm.stl",
+    "all_solid_parts_watertight": true,
+    "stl_face_count": 8160,
+    "total_assembly_mass_g": 27.43347,
+    "rotor_mass_g": 3.8191,
+    "puck_mass_g": 5.25076,
+    "max_internal_contacts_360deg": 0
+  }
+}
