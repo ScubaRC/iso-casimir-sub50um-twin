@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this hardware design, physics solver, CAD assembly, or Lean 4 formalization, please cite it as below."
 title: "Bridging the Sub-38.6 um Yukawa Canyon: Stress-Testing and Hardening an Iso-Casimir Bilayer Subsurface Twin (ICBT v2)"
 version: 1.0.0
+doi: 10.5281/zenodo.25672652
 date-released: 2026-12-26
 license: MIT
 authors:

@@ -1,6 +1,9 @@
 # Hardened Iso-Casimir Bilayer Subsurface Twin (`ICBT v2`) — Sub-50 μm Yukawa Gravity Verification Suite
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25672652.svg)](https://doi.org/10.5281/zenodo.25672652)
+
 **Author:** Timothy E. Herbin (*Scuba Research Collective / ScubaRC*, ORCID: [0009-0003-3707-1216](https://orcid.org/0009-0003-3707-1216))  
+**Zenodo DOI (`v1.0.0`):** [`10.5281/zenodo.25672652`](https://doi.org/10.5281/zenodo.25672652) (Concept DOI: [`10.5281/zenodo.25672651`](https://doi.org/10.5281/zenodo.25672651))  
 **Verification:** 12 Lean 4.34.1 Theorems (`0 sorryAx`), 6-Vector Condensed-Matter & Statistical Break-Test (`v1 -> v2`), Push-to-Failure Cleanroom & `G_eff -> 0` Gravity-Shutoff Integrity Audit (`src/audit_weakening_and_fab_cliffs.py`), Converged 2,400-Node 3D Cylindrical Hankel–Bessel Kernel (calibrated within `4.6%` of Eöt-Wash 2020 with zero free parameters), Watertight `.stl` & Audited MuJoCo MJCF Twins (`27.43347 g` exact parity, `0` audit errors/warnings), and 360° Filament PBR Turntable Videos.
 
 ## Key Engineering & Physics Highlights (`ICBT v2`)
