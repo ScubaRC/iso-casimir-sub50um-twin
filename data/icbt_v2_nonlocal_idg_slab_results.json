@@ -1,0 +1,76 @@
+{
+  "prior_art_references": [
+    "Edholm, Koshelev & Mazumdar, Phys. Rev. D 94, 104033 (2016) [arXiv:1604.01989]",
+    "Perivolaropoulos, Phys. Rev. D 95, 084050 (2017) [arXiv:1611.07293]"
+  ],
+  "quadrature_verification": {
+    "max_relative_quadrature_error": 5.832044846472931e-16,
+    "verified_machine_precision": true
+  },
+  "nonlocal_idg_95CL_min_detectable_lc_um": {
+    "eotwash_2020_52um_foil": 46.67,
+    "icbt_v2_stage1_4p2K_4nuisance": 11.76,
+    "icbt_v2_stage2_45mK_4nuisance": 5.54
+  },
+  "benchmark_18p42um_SNR_sigma": {
+    "eotwash_2020_52um_foil": 0.02472,
+    "icbt_v2_stage1_4p2K_4nuisance": 6.758,
+    "icbt_v2_stage2_45mK_4nuisance": 127.022
+  },
+  "lc_scan_um": [
+    3.5,
+    5.0,
+    6.0,
+    8.0,
+    10.0,
+    12.5,
+    15.0,
+    18.42,
+    22.0,
+    30.0,
+    38.6,
+    48.0
+  ],
+  "eotwash_2020_SNR": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4e-05,
+    0.00073,
+    0.00467,
+    0.02472,
+    0.07444,
+    0.36764,
+    1.00554,
+    2.16318
+  ],
+  "icbt_v2_4p2K_4nuisance_SNR": [
+    0.002,
+    0.028,
+    0.086,
+    0.397,
+    1.082,
+    2.452,
+    4.181,
+    6.758,
+    9.506,
+    15.223,
+    19.487,
+    21.723
+  ],
+  "icbt_v2_45mK_4nuisance_SNR": [
+    0.133,
+    1.157,
+    2.968,
+    10.955,
+    25.269,
+    49.471,
+    78.36,
+    127.022,
+    188.012,
+    310.077,
+    359.526,
+    333.197
+  ]
+}

@@ -79,8 +79,8 @@ def main() -> None:
     gs = fig.add_gridspec(2, 2, hspace=0.28, wspace=0.23, left=0.06, right=0.97, top=0.91, bottom=0.06)
 
     fig.suptitle(
-        "Hardened Iso-Casimir Bilayer Twin (ICBT v2): Post-Break-Test Architecture, 3D Hankel Reach & 2-Nuisance Audit",
-        fontsize=13.2,
+        "Cryogenic Iso-Casimir Bilayer Torsion Apparatus (ICBT v2): Systematics Break-Test, 3D Hankel Reach & Noise Budget",
+        fontsize=12.8,
         fontweight="bold",
         color="#111827",
         y=0.965,

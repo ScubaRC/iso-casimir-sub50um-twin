@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this hardware design, physics solver, CAD assembly, or Lean 4 formalization, please cite it as below."
-title: "Bridging the Sub-38.6 um Yukawa Canyon: Stress-Testing and Hardening an Iso-Casimir Bilayer Subsurface Twin (ICBT v2)"
+message: "If you use this apparatus design study, 3D Hankel-Bessel / nonlocal erfc solvers, or CAD assembly, please cite it as below."
+title: "Design and Systematics Analysis of a Cryogenic Iso-Casimir Bilayer Torsion Apparatus for Sub-50 um Gravity Tests"
 version: 1.0.0
 doi: 10.5281/zenodo.25672652
 date-released: 2026-12-26
@@ -13,9 +13,8 @@ authors:
 keywords:
   - gravitation
   - Yukawa fifth force
+  - infinite-derivative gravity
   - inverse-square law
   - Casimir effect
   - superconducting levitation
   - SQUID
-  - MuJoCo CAD
-  - Lean 4

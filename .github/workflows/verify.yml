@@ -1,4 +1,4 @@
-name: Verify Sub-50um Solvers & Lean 4 Proofs
+name: Verify Sub-50um Apparatus Solvers & Auxiliary Checks
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  verify-icbt-v2-and-proofs:
+  verify-icbt-v2-solvers:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -17,11 +17,13 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v4
 
-      - name: Run 6-Vector Break-Test, 3D Hankel-Bessel Solver & Cleanroom Cliff Audit
+      - name: Run Break-Test, 3D Hankel-Bessel Yukawa & Nonlocal IDG erfc Slab Solvers
         run: |
+          uv run src/simulate_iso_casimir_yukawa.py
           uv run src/break_test_icbt_v1.py
           uv run src/simulate_icbt_v2_hardened.py
           uv run src/audit_weakening_and_fab_cliffs.py
+          uv run src/audit_nonlocal_idg_slab.py
 
       - name: Install Lean 4 via elan
         run: |
@@ -30,12 +32,12 @@ jobs:
           $HOME/.elan/bin/elan toolchain install leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan toolchain install stable
           $HOME/.elan/bin/elan default leanprover/lean4:v4.34.1 || $HOME/.elan/bin/elan default stable
 
-      - name: Kernel-check all 12 Lean 4 theorems and forbid sorryAx
+      - name: Check auxiliary Lean 4 algebraic identities with -DwarningAsError=true and #print axioms
         run: |
           lean --version
-          OUT=$(lean lean/IsoCasimirTwinTheorems.lean 2>&1)
+          OUT=$(lean -DwarningAsError=true lean/IsoCasimirTwinTheorems.lean 2>&1) || { echo "$OUT"; exit 1; }
           echo "$OUT"
-          if echo "$OUT" | grep -q "sorryAx"; then
+          if echo "$OUT" | grep -Eq "sorryAx|uses 'sorry'"; then
             echo "ERROR: sorryAx detected in IsoCasimirTwinTheorems.lean!"
             exit 1
           fi

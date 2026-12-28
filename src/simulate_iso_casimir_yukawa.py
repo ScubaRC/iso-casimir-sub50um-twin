@@ -438,25 +438,35 @@ def compute_meissner_squeezed_noise_and_reach(asd_seis_cas: float) -> dict:
 
 
 def published_exclusion_curves() -> dict:
+    """
+    Unified digitized 95% CL |alpha|(lambda) exclusion curves matching Figure 2a
+    (`audit_weakening_and_fab_cliffs.py`):
+      - Chen et al. (IUPUI), Phys. Rev. Lett. 116, 221102 (2016), Fig. 4
+      - Geraci et al. (Stanford), Phys. Rev. D 78, 022002 (2008), Table V
+      - Blakemore et al., Phys. Rev. D 104, 062003 (2021); Venugopalan et al., Sci. Rep. 16, 5180 (2026)
+      - Lee et al. (Eot-Wash), Phys. Rev. Lett. 124, 101101 (2020), Fig. 5
+      - Tan et al. (HUST), Phys. Rev. Lett. 124, 051301 (2020), Fig. 4
+    """
     return {
         "IUPUI_2016_Chen_Decca": [
-            (0.5, 2.5e7),
-            (1.0, 4.0e6),
-            (2.0, 7.5e5),
-            (4.0, 1.4e5),
-            (6.0, 5.5e4),
-            (8.0, 3.0e4),
-            (12.0, 1.5e4),
-            (20.0, 1.0e4),
+            (0.5, 1.4e7),
+            (1.0, 1.8e6),
+            (2.0, 6.5e4),
+            (4.0, 1.8e4),
+            (6.0, 9.5e3),
+            (8.0, 6.5e3),
+            (12.0, 4.5e3),
+            (20.0, 3.5e3),
         ],
         "Stanford_2008_Geraci_TableV": [
-            (4.0, 3.1e7),
-            (6.0, 4.6e5),
-            (10.0, 1.4e4),
-            (18.0, 1.1e3),
-            (34.0, 2.5e2),
-            (66.0, 1.5e2),
-            (100.0, 1.3e2),
+            (3.0, 1.4e4),
+            (4.18, 3.8e3),
+            (6.0, 1.2e3),
+            (10.0, 3.4e2),
+            (18.0, 1.1e2),
+            (34.0, 4.5e1),
+            (66.0, 2.5e1),
+            (100.0, 2.0e1),
         ],
         "Stanford_2021_Blakemore_MS": [
             (1.5, 1.0e11),
@@ -479,25 +489,26 @@ def published_exclusion_curves() -> dict:
             (100.0, 1.15e6),
         ],
         "EotWash_2020_Lee_Adelberger": [
-            (5.0, 1.2e6),
-            (7.0, 6.5e4),
-            (8.0, 2.4e4),
-            (10.0, 4.5e3),
-            (14.0, 2.5e2),
-            (20.0, 2.2e1),
-            (30.0, 2.5e0),
+            (5.0, 1.7e3),
+            (7.1, 3.8e2),
+            (7.5, 3.1e2),
+            (10.0, 9.2e1),
+            (15.0, 1.5e1),
+            (20.0, 5.2e0),
+            (30.0, 1.75e0),
             (38.6, 1.0e0),
-            (50.0, 3.6e-1),
-            (70.0, 1.1e-1),
-            (100.0, 4.5e-2),
+            (48.0, 6.2e-1),
+            (60.0, 3.5e-1),
+            (75.0, 1.9e-1),
+            (100.0, 9.5e-2),
         ],
         "HUST_2020_Tan": [
-            (15.0, 6.0e2),
-            (25.0, 2.0e1),
-            (38.6, 2.3e0),
-            (48.0, 1.0e0),
-            (70.0, 4.5e-2),
-            (100.0, 1.4e-2),
+            (15.0, 1.2e2),
+            (25.0, 6.5e0),
+            (38.6, 1.4e0),
+            (48.0, 6.2e-1),
+            (70.0, 1.2e-1),
+            (100.0, 3.5e-2),
         ],
     }
 
@@ -537,11 +548,11 @@ def main() -> None:
             f"(th={sdata['asd_thermal_Nm_rtHz']:.3e}, q_CB={sdata['asd_quantum_coarse_Nm_rtHz']:.3e}, seis={sdata['asd_seismic_casimir_Nm_rtHz']:.3e})"
         )
         print(f"    Gravitational-strength boundary (|alpha|=1): lambda = {sdata['lambda_at_alpha_eq_1_um']} um (vs 38.6 um Eot-Wash 2020)")
-        print(f"    |alpha|_95 at  1.0 um: {sdata['alpha95_at_1um']:.3e} (vs 4.0e6 IUPUI 2016)")
-        print(f"    |alpha|_95 at  2.0 um: {sdata['alpha95_at_2um']:.3e} (vs 7.5e5 IUPUI 2016, 2.2e8 Stanford 2026)")
-        print(f"    |alpha|_95 at  5.0 um: {sdata['alpha95_at_5um']:.3e} (vs 9.0e4 IUPUI 2016, 1.0e7 Stanford 2026)")
-        print(f"    |alpha|_95 at 10.0 um: {sdata['alpha95_at_10um']:.3e} (vs 4.5e3 Eot-Wash 2020, 1.4e4 Stanford 2008)")
-        print(f"    |alpha|_95 at 20.0 um: {sdata['alpha95_at_20um']:.3e} (vs 2.2e1 Eot-Wash 2020)")
+        print(f"    |alpha|_95 at  1.0 um: {sdata['alpha95_at_1um']:.3e} (vs 1.8e6 IUPUI 2016)")
+        print(f"    |alpha|_95 at  2.0 um: {sdata['alpha95_at_2um']:.3e} (vs 6.5e4 IUPUI 2016, 2.2e8 Stanford 2026)")
+        print(f"    |alpha|_95 at  5.0 um: {sdata['alpha95_at_5um']:.3e} (vs 1.7e3 Eot-Wash 2020, 1.0e7 Stanford 2026)")
+        print(f"    |alpha|_95 at 10.0 um: {sdata['alpha95_at_10um']:.3e} (vs 9.2e1 Eot-Wash 2020)")
+        print(f"    |alpha|_95 at 20.0 um: {sdata['alpha95_at_20um']:.3e} (vs 5.2e0 Eot-Wash 2020)")
         print(f"    |alpha|_95 at 38.6 um: {sdata['alpha95_at_38p6um']:.3e} (vs 1.0e0 Eot-Wash 2020)")
 
 
