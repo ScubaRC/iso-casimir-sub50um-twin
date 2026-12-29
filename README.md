@@ -15,6 +15,15 @@
 
 ![ICBT v2 Projected Short-Range Screening Sensitivity & Cleanroom Failure Cliffs](cad/icbt_v2_weakening_and_failure_cliffs.png)
 
+## Post-v1.0.0 Provenance & Errata Notice
+
+> [!IMPORTANT]
+> **Historical Archive vs. Current `main` Corrections:** The tagged `v1.0.0` release ([`3a5c2c50`](https://github.com/ScubaRC/iso-casimir-sub50um-twin/releases/tag/v1.0.0), archived at Zenodo DOI [`10.5281/zenodo.25672652`](https://doi.org/10.5281/zenodo.25672652)) and intermediate `main` commit `ea75d147` are preserved unaltered at their historical bytes. Relative to those archived records, current `main` incorporates the following corrections:
+> 1. **Projected apparatus design study only (no measured hardware):** All `ICBT v2` sensitivity curves, crossover wavelengths, and cleanroom/cryogenic systematic margins are analytical and numerical apparatus design projections; no physical `ICBT v2` hardware has been fabricated or experimentally measured.
+> 2. **Withdrawn plot-read comparator curves & ratios:** All hand-read or interpolated comparator curves, shaded empirical envelopes, and numerical improvement ratios read from Lee et al. (*Phys. Rev. Lett.* **124**, 101101, 2020) Fig. 5 in `v1.0.0` / `ea75d147` are withdrawn. Lee et al. (2020) is referenced solely via primary-text scalar benchmarks ($s_{\min} = 52\,\mu\mathrm{m}$, $|\alpha| = 1$ at $\lambda = 38.6\,\mu\mathrm{m}$, $120\omega$ torque $1.75\,\mathrm{fN\cdot m}$, and text-noted $\Delta\chi^2 = 3.3$ at $\lambda = 7.1\,\mu\mathrm{m}$).
+> 3. **Yukawa $\alpha = -1$ screening limit & signed lower bound (display clipping):** For $G_{\mathrm{eff}}(r)/G_N = 1 + \alpha(1 + r/\lambda)e^{-r/\lambda}$ at $\alpha = -1$, evaluating at $r = \lambda$ yields $1 - 2/e \approx 0.2642$ (nonzero; complete cancellation $G_{\mathrm{eff}}/G_N \to 0$ holds only as $r/\lambda \to 0$, correcting `"upfront G_eff->0"` shorthand in the `v1.0.0` release text). For signed $|\alpha| \le |\alpha|_{95}(\lambda)$, the exact algebraic projected lower bound at $r = \lambda$ is $G_{\mathrm{eff}}(\lambda)/G_N \ge 1 - (2/e)|\alpha|_{95}(\lambda)$ (without `max(0, ...)` floor clamping): once $|\alpha|_{95}(\lambda) > e/2 \approx 1.359$, this bound becomes negative and leaves positive $G_{\mathrm{eff}}(\lambda)$ unconstrained (Fig. 2a is clipped at $y = 0$ strictly for display).
+> 4. **Lean declaration count & untested hardware scope:** [`lean/IsoCasimirTwinTheorems.lean`](lean/IsoCasimirTwinTheorems.lean) contains `10` kernel-checked `theorem` declarations (correcting `"12 theorems"` in the `v1.0.0` release summary), verified under pinned `Lean 4.34.1` (`leanchecker --fresh` + [`lean/VerifyModuleAxioms.lean`](lean/VerifyModuleAxioms.lean)). Cleanroom fabrication, `45 mK` Meissner levitation stability, Kelvin patch nulling, and experimental force calibration remain untested laboratory tasks.
+
 ---
 
 ## Summary of Apparatus Design Projections & Systematics Findings (`ICBT v2`)
