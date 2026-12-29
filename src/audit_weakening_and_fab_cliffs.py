@@ -301,6 +301,56 @@ def main() -> None:
             "Q_total": float(f"{q_tot:.3e}"),
         })
 
+    # Exact 4-nuisance (eta, Delta_s0, dh_fine, dh_coarse) |alpha|_95 = 1 crossovers across both stages:
+    crossovers_4nuis: dict[str, float] = {}
+    for sname, s_min_um, n_steps, days, ds_r, sig_s0_st, dh_rel in [
+        ("v2_stage1_4K_unsqueezed", 9.5, 12, 14.0, 20e-9, 45e-9, 1.5e-3),
+        ("v2_stage2_45mK_10dB_JPA_squeezed", 8.0, 15, 30.0, 10e-9, 30e-9, 5.0e-4),
+    ]:
+        st_c = v2_res["stages"][sname]
+        t_st = (days * 86400.0) / n_steps
+        sf_c = float(st_c["asd_total_fine_Nm_rtHz"]) / math.sqrt(t_st)
+        sc_c = float(st_c["asd_total_coarse_Nm_rtHz"]) / math.sqrt(t_st)
+        sg_c = np.geomspace(s_min_um * 1e-6, 120.0e-6, n_steps)
+        nf_c = eval_bilayer_hankel_with_etch_defect(200, k_fine, fn_fine, sg_c, 18e-6, 0.0, None)
+        dnf_c = (eval_bilayer_hankel_with_etch_defect(200, k_fine, fn_fine, sg_c + 2e-9, 18e-6, 0.0, None) - nf_c) / 2e-9
+        nc_c = eval_bilayer_hankel_with_etch_defect(48, k_coarse, fn_coarse, sg_c, 35e-6, 0.0, None)
+        dnc_c = (eval_bilayer_hankel_with_etch_defect(48, k_coarse, fn_coarse, sg_c + 2e-9, 35e-6, 0.0, None) - nc_c) / 2e-9
+        g_dhf_c = np.concatenate([
+            (eval_bilayer_hankel_with_etch_defect(200, k_fine, fn_fine, sg_c, 18e-6, 5e-9, None) - nf_c) / 5e-9,
+            np.zeros_like(nc_c),
+        ])
+        g_dhc_c = np.concatenate([
+            np.zeros_like(nf_c),
+            (eval_bilayer_hankel_with_etch_defect(48, k_coarse, fn_coarse, sg_c, 35e-6, 5e-9, None) - nc_c) / 5e-9,
+        ])
+        g_sc_c = np.concatenate([nf_c, nc_c])
+        g_s0_c = np.concatenate([dnf_c, dnc_c])
+        w_inv_c = 1.0 / np.concatenate([sf_c**2 + (ds_r * dnf_c) ** 2, sc_c**2 + (ds_r * dnc_c) ** 2])
+        a95_list = []
+        for lu in lam_v2_um:
+            yf_c = eval_bilayer_hankel_with_etch_defect(200, k_fine, fn_fine, sg_c, 18e-6, 0.0, float(lu) * 1e-6)
+            yc_c = eval_bilayer_hankel_with_etch_defect(48, k_coarse, fn_coarse, sg_c, 35e-6, 0.0, float(lu) * 1e-6)
+            X4_c = np.column_stack([np.concatenate([yf_c, yc_c]), g_sc_c, g_s0_c, g_dhf_c, g_dhc_c])
+            F4_c = (X4_c.T * w_inv_c) @ X4_c
+            F4_c[1, 1] += 1.0 / ((2.0 * dh_rel) ** 2)
+            F4_c[2, 2] += 1.0 / (sig_s0_st**2)
+            F4_c[3, 3] += 1.0 / ((100e-9) ** 2)
+            F4_c[4, 4] += 1.0 / ((100e-9) ** 2)
+            a95_list.append(1.96 * math.sqrt(float(np.linalg.inv(F4_c)[0, 0])))
+        arr4_c = np.array(a95_list)
+        idx_c = int(np.where(arr4_c <= 1.0)[0][0])
+        l_cross = float(
+            np.exp(
+                np.interp(
+                    0.0,
+                    [math.log(arr4_c[idx_c]), math.log(arr4_c[idx_c - 1])],
+                    [math.log(lam_v2_um[idx_c]), math.log(lam_v2_um[idx_c - 1])],
+                )
+            )
+        )
+        crossovers_4nuis[sname] = round(l_cross, 2)
+
     report = {
         "gravity_weakening_and_shutoff_audit": {
             "exact_shutoff_blind_cliff_today_um": 38.6,
@@ -337,7 +387,7 @@ def main() -> None:
                 "self_calibrated_4nuisance_coherent_cliff_nm": cliff_profiled_coh_nm,
                 "alpha95_at_7p5um_2nuisance": round(1.96 * sig_alpha_2nuis, 5),
                 "alpha95_at_7p5um_4nuisance_with_etch_selfcal": round(1.96 * sig_alpha_4nuis, 5),
-                "reach_penalty_for_profiling_etch_leak_x": round(sig_alpha_4nuis / sig_alpha_2nuis, 3),
+                "reach_penalty_for_profiling_etch_leak_x": round(sig_alpha_4nuis / sig_alpha_2nuis, 2),
                 "sweep": etch_sweep,
             },
             "cliff_D_residual_uhv_pressure_mbar": {
@@ -347,6 +397,7 @@ def main() -> None:
                 "sweep": uhv_sweep,
             },
         },
+        "self_calibrated_4nuisance_crossovers_um": crossovers_4nuis,
     }
 
     OUT_JSON.write_text(json.dumps(report, indent=2))

@@ -1,7 +1,7 @@
 {
   "title": "Design and Systematics Analysis of a Cryogenic Iso-Casimir Bilayer Torsion Apparatus for Sub-50 um Gravity Tests",
   "upload_type": "software",
-  "description": "Design and systematics simulation of a cryogenic iso-Casimir bilayer torsion apparatus (ICBT v2) for short-range Yukawa and nonlocal infinite-derivative gravity tests below 50 um, including thermal, magnetic-Johnson, and cleanroom etch failure-cliff analyses and 3D cylindrical Hankel-Bessel and erfc finite-slab solvers.",
+  "description": "Analytical and numerical apparatus design and systematics projection study (not empirical laboratory hardware measurements) for a cryogenic iso-Casimir bilayer torsion concept (ICBT v2) targeting short-range Yukawa and nonlocal infinite-derivative gravity tests below 50 um, including thermal, Varpula-Poutanen magnetic-Johnson, and cleanroom etch failure-cliff simulations, 3D cylindrical Hankel-Bessel and erfc finite-slab solvers, and auxiliary Lean 4.34.1 exact-integer algebraic checks.",
   "creators": [
     {
       "name": "Herbin, Timothy E.",

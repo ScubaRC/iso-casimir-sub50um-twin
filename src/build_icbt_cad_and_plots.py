@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Timothy E. Herbin, Scuba Research Collective (ScubaRC)
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -525,7 +527,6 @@ def render_4panel_master_sheet(cad_summary: dict) -> Path:
       Panel D: Torque Noise ASD & Non-Commutator Suppression Budget (Caves-Braginsky SQL vs 10 dB Squeezing)
     """
     sim_data = json.loads((SCRATCH_DIR / "iso_casimir_yukawa_results.json").read_text())
-    pub = sim_data["published_exclusion_curves"]
     reach = sim_data["iso_casimir_bilayer_twin_reach"]
     cas_sys = sim_data["casimir_patch_and_shield_budget"]
 
@@ -629,76 +630,42 @@ def render_4panel_master_sheet(cad_summary: dict) -> Path:
     ins.text(5.0, 3.85, "g1 = 2.0 μm (Rotor Spin ω)", color="#E2E8F0", fontsize=6.1, ha="center")
     ins.text(5.0, 5.90, "g2 = 2.4 μm (DC Casimir Only)", color="#E2E8F0", fontsize=6.1, ha="center")
 
-    # --- PANEL B: Sub-100 um Yukawa Exclusion Plot (|alpha| vs lambda) ---
+    # --- PANEL B: Projected Sub-100 um Yukawa Design Sensitivity (|alpha| vs lambda) ---
     ax_b = fig.add_subplot(gs[0, 1])
     ax_b.set_facecolor("#FFFFFF")
 
-    curve_styles = [
-        ("IUPUI_2016_Chen_Decca", "IUPUI 2016 (Chen & Decca, Casimir-less)", "#6366F1", "--", 1.8),
-        ("Stanford_2008_Geraci_TableV", "Stanford 2008 (Geraci, Cryo-Cantilever)", "#EC4899", "-.", 1.8),
-        ("Stanford_2021_Blakemore_MS", "Stanford 2021 (Blakemore, Levitated MS)", "#94A3B8", ":", 1.5),
-        ("Stanford_2026_Venugopalan_MS", "Stanford 2026 (Venugopalan, Vector MS)", "#F97316", "--", 1.9),
-        ("EotWash_2020_Lee_Adelberger", "Eöt-Wash 2020 (Lee & Adelberger, 38.6 μm)", "#0EA5E9", "-", 2.1),
-        ("HUST_2020_Tan", "HUST 2020 (Tan et al., Dual-Modulation)", "#10B981", "-.", 1.9),
-    ]
-
-    # Shade combined currently excluded envelope
-    lam_dense = np.geomspace(0.5, 100.0, 300)
-    env_alpha = np.full_like(lam_dense, 1e15)
-    for key, label, col, ls, lw in curve_styles:
-        pts = np.array(pub[key])
-        ax_b.loglog(pts[:, 0], pts[:, 1], linestyle=ls, color=col, linewidth=lw, label=label)
-        interp_v = 10.0 ** np.interp(
-            np.log10(lam_dense),
-            np.log10(pts[:, 0]),
-            np.log10(pts[:, 1]),
-            left=15.0,
-            right=np.log10(pts[-1, 1]),
-        )
-        # Only apply inside measured domain
-        mask = (lam_dense >= pts[0, 0]) & (lam_dense <= pts[-1, 0])
-        env_alpha[mask] = np.minimum(env_alpha[mask], interp_v[mask])
-
-    ax_b.fill_between(lam_dense, env_alpha, 1e12, color="#E2E8F0", alpha=0.55, label="Excluded (2026 World Envelope)")
-
-    # Plot ICBT Stage 1 and Stage 2
+    # Plot ICBT Stage 1 and Stage 2 projected design sensitivities (no plot-read envelopes)
     s1 = reach["stages"]["stage1_4K_unsqueezed"]
     s2 = reach["stages"]["stage2_20mK_10dB_squeezed"]
     ax_b.loglog(
         s1["lambdas_um"], s1["alpha95"],
         color="#7C3AED", linewidth=2.3, linestyle="-",
-        label=f"ICBT Stage-1 (4.2 K, 0 dB, λ₁ = {s1['lambda_at_alpha_eq_1_um']} μm)"
+        label=f"Projected ICBT Stage-1 Design (4.2 K, 0 dB, λ₁ = {s1['lambda_at_alpha_eq_1_um']} μm)"
     )
     ax_b.loglog(
         s2["lambdas_um"], s2["alpha95"],
         color="#DC2626", linewidth=2.8, linestyle="-",
-        label=f"ICBT Stage-2 (20 mK, 10 dB Sq., λ₁ = {s2['lambda_at_alpha_eq_1_um']} μm)"
+        label=f"Projected ICBT Stage-2 Design (20 mK, 10 dB Sq., λ₁ = {s2['lambda_at_alpha_eq_1_um']} μm)"
     )
 
-    # Gravitational strength line |alpha| = 1
+    # Primary-text scalar reference benchmarks from Lee et al. (PRL 124, 101101, 2020)
+    ax_b.axvline(52.0, color="#0284C7", linestyle="--", linewidth=1.4,
+                 label="Lee et al. (2020) text s_min = 52 μm foil gap")
+    ax_b.axvline(7.1, color="#D97706", linestyle="-.", linewidth=1.35,
+                 label="Lee et al. (2020) text Δχ² = 3.3 wavelength (7.1 μm)")
+    ax_b.scatter([38.6], [1.0], color="#0EA5E9", marker="D", edgecolor="#0F172A", lw=0.9, zorder=7, s=50,
+                 label="Lee et al. (2020) text |α| = 1 point (λ = 38.6 μm)")
+
     ax_b.axhline(1.0, color="#111827", linestyle=":", linewidth=1.3)
     ax_b.text(0.56, 1.35, "Gravitational Strength |α| = 1", fontsize=8.3, fontweight="bold", color="#111827")
-
-    # Mark the 38.6 um -> 3.06 um breakthrough arrow
-    ax_b.annotate(
-        "",
-        xy=(s2["lambda_at_alpha_eq_1_um"], 1.0),
-        xytext=(38.6, 1.0),
-        arrowprops=dict(arrowstyle="->", color="#DC2626", lw=2.0),
-    )
-    ax_b.scatter([38.6, s1["lambda_at_alpha_eq_1_um"], s2["lambda_at_alpha_eq_1_um"]], [1.0, 1.0, 1.0],
-                 color=["#0EA5E9", "#7C3AED", "#DC2626"], zorder=6, s=36)
-    ax_b.text(
-        12.5, 0.11, "12.6× Deeper\n(38.6 → 3.06 μm)",
-        color="#DC2626", fontsize=7.9, fontweight="bold", ha="center",
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="white", alpha=0.88, edgecolor="#FCA5A5", lw=0.8),
-    )
+    ax_b.scatter([s1["lambda_at_alpha_eq_1_um"], s2["lambda_at_alpha_eq_1_um"]], [1.0, 1.0],
+                 color=["#7C3AED", "#DC2626"], zorder=6, s=36)
 
     ax_b.set_xlim(0.5, 100.0)
     ax_b.set_ylim(1e-3, 1e11)
     ax_b.set_xlabel("Yukawa Interaction Range λ [μm]")
-    ax_b.set_ylabel("Coupling Strength |α| (95% CL)")
-    ax_b.set_title("(b) Sub-100 μm Yukawa Exclusion Reach vs. Published World Limits", fontweight="bold", loc="left")
+    ax_b.set_ylabel("Projected Sensitivity |α|₉₅ (95% CL Design)")
+    ax_b.set_title("(b) Projected Sub-100 μm Yukawa Design Sensitivity", fontweight="bold", loc="left")
     ax_b.grid(True, which="both", linestyle=":", alpha=0.45)
     ax_b.legend(loc="upper right", fontsize=7.2, framealpha=0.93)
 

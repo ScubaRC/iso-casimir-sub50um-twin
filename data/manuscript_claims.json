@@ -1,0 +1,597 @@
+{
+  "schema": "scubarc.manuscript_claims.v2",
+  "manuscript": "paper/IsoCasimir_Sub50um_Yukawa_Preprint.tex",
+  "scope_note": "Scope bounded strictly to all declared, source-mapped numerical apparatus design-projection statistics in the pinned inventory (59 local/systematics claims + 5 nonlocal IDG claims = 64 total declared claims; not an assertion of exhaustive manuscript prose coverage or physical hardware validation; all plot-read comparator curves/ratios omitted).",
+  "claims": [
+    {
+      "claim_id": "iso_v1_rad_cooling_blackrim_W",
+      "manuscript_location": "Sec. 2 item 1",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack1_thermal_quench.max_radiative_cooling_at_20mK_blackrim_W",
+      "expected_value": 9.409344378347193e-19,
+      "abs_tol": 1e-22,
+      "units": "W",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_circ_power_W",
+      "manuscript_location": "Abstract & Sec. 2 item 1",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack1_thermal_quench.v1_intracavity_circulating_power_W",
+      "expected_value": 0.0010265699722105026,
+      "abs_tol": 1e-08,
+      "units": "W",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_abs_Au_W",
+      "manuscript_location": "Sec. 2 item 1",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack1_thermal_quench.v1_absorbed_power_Au_mirror_W",
+      "expected_value": 1.0265699722105026e-05,
+      "abs_tol": 1e-10,
+      "units": "W",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_Teq_Au_K",
+      "manuscript_location": "Abstract, Fig. 1a & Sec. 2 item 1",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack1_thermal_quench.v1_T_eq_Au_mirror_K",
+      "expected_value": 62.146,
+      "abs_tol": 0.001,
+      "units": "K",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_nb_Tc_K",
+      "manuscript_location": "Abstract & Sec. 2 item 1",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack1_thermal_quench.niobium_Tc_K",
+      "expected_value": 9.2,
+      "abs_tol": 0.0001,
+      "units": "K",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_Teq_1ppm_K",
+      "manuscript_location": "Abstract & Sec. 2 item 1",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack1_thermal_quench.v1_T_eq_1ppm_supermirror_K",
+      "expected_value": 3.305,
+      "abs_tol": 0.001,
+      "units": "K",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_B_lev_mT",
+      "manuscript_location": "Sec. 2 item 2",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack2_magnetic_johnson_eddy.required_B_lev_mT",
+      "expected_value": 5.647,
+      "abs_tol": 0.001,
+      "units": "mT",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_B_stray_mT",
+      "manuscript_location": "Abstract & Sec. 2 item 2",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack2_magnetic_johnson_eddy.v1_rim_coil_B_stray_mT",
+      "expected_value": 0.35,
+      "abs_tol": 0.0001,
+      "units": "mT",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_Q_eddy_Au",
+      "manuscript_location": "Abstract & Sec. 2 item 2",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack2_magnetic_johnson_eddy.v1_Q_eddy_limit_in_cryo_Au",
+      "expected_value": 2900032.6545264293,
+      "abs_tol": 1.0,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_mag_johnson_ASD",
+      "manuscript_location": "Abstract, Fig. 1d & Sec. 2 item 2",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack2_magnetic_johnson_eddy.v1_magnetic_johnson_ASD_Nm_rtHz",
+      "expected_value": 1.2460958874982936e-18,
+      "abs_tol": 1e-22,
+      "units": "N*m/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_tilt_excursion_um",
+      "manuscript_location": "Sec. 2 item 3",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack3_tilt_crash_and_runout.v1_stated_150urad_2body_excursion_um",
+      "expected_value": 2.295,
+      "abs_tol": 0.001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_wkb_overestimate_5um_pct",
+      "manuscript_location": "Sec. 2 item 3",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack4_exact_hankel_vs_wkb.comparisons.4.wkb_overestimate_pct",
+      "expected_value": 23.81,
+      "abs_tol": 0.001,
+      "units": "percent",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v1_fp_rate_unprofiled",
+      "manuscript_location": "Abstract & Sec. 2 item 4",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack5_6_correlated_s0_false_positives.false_positive_rate_95CL_v1_unprofiled_s0",
+      "expected_value": 0.0922,
+      "abs_tol": 1e-05,
+      "units": "probability",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_fp_rate_profiled",
+      "manuscript_location": "Sec. 3.4",
+      "source_file": "data/icbt_v1_break_test_report.json",
+      "json_path": "attack5_6_correlated_s0_false_positives.false_positive_rate_95CL_v2_profiled_s0",
+      "expected_value": 0.047,
+      "abs_tol": 1e-05,
+      "units": "probability",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cad_bilayer_mass_g",
+      "manuscript_location": "Fig. 1a & Sec. 3.1",
+      "source_file": "data/icbt_cad_and_mjcf_summary.json",
+      "json_path": "bilayer_twin.total_assembly_mass_g",
+      "expected_value": 27.43347,
+      "abs_tol": 1e-05,
+      "units": "g",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cad_null_mass_g",
+      "manuscript_location": "Fig. 1a & Sec. 3.1",
+      "source_file": "data/icbt_cad_and_mjcf_summary.json",
+      "json_path": "null_twin.total_assembly_mass_g",
+      "expected_value": 27.43347,
+      "abs_tol": 1e-05,
+      "units": "g",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cad_max_contacts",
+      "manuscript_location": "Fig. 1a",
+      "source_file": "data/icbt_cad_and_mjcf_summary.json",
+      "json_path": "bilayer_twin.max_internal_contacts_360deg",
+      "expected_value": 0,
+      "abs_tol": 0.0,
+      "units": "contacts",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_eotwash_hankel_fNm",
+      "manuscript_location": "Sec. 3.4",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "eotwash_120w_exact_hankel_fNm",
+      "expected_value": 1.67,
+      "abs_tol": 0.0001,
+      "units": "fN*m",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_puck_mass_mg",
+      "manuscript_location": "Abstract & Sec. 3.2",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "puck_mass_mg",
+      "expected_value": 440.088,
+      "abs_tol": 0.001,
+      "units": "mg",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_puck_Izz",
+      "manuscript_location": "Sec. 3.2",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "puck_Izz_kg_m2",
+      "expected_value": 2.558889379483536e-08,
+      "abs_tol": 1e-13,
+      "units": "kg*m^2",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_Teq_K",
+      "manuscript_location": "Abstract, Fig. 1a & Sec. 3.2",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "verified_UHV_T_eq_K",
+      "expected_value": 0.0342,
+      "abs_tol": 1e-05,
+      "units": "K",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_Tdesign_K",
+      "manuscript_location": "Abstract & Sec. 3.2",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "conservative_design_T_K",
+      "expected_value": 0.045,
+      "abs_tol": 1e-05,
+      "units": "K",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_Qeddy_AuPd",
+      "manuscript_location": "Abstract, Fig. 1a & Sec. 3.2",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "q_eddy_AuPd_top_cup",
+      "expected_value": 7.439260621128821e+16,
+      "abs_tol": 100000000000.0,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_mag_johnson_ASD",
+      "manuscript_location": "Abstract, Fig. 1d & Sec. 3.2",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "asd_mag_johnson_Nm_rtHz",
+      "expected_value": 1.2693731987233219e-23,
+      "abs_tol": 1e-27,
+      "units": "N*m/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_s_min_um",
+      "manuscript_location": "Abstract, Fig. 1 & Sec. 3.3",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "s_min_v2_um",
+      "expected_value": 8.0,
+      "abs_tol": 0.0,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_rim_excursion_um",
+      "manuscript_location": "Sec. 3.3",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "rim_excursion_at_25urad_um",
+      "expected_value": 0.51,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_clearance_factor",
+      "manuscript_location": "Fig. 1a & Sec. 3.3",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "clearance_safety_factor",
+      "expected_value": 5.88,
+      "abs_tol": 0.001,
+      "units": "ratio",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_cte_deflection_m",
+      "manuscript_location": "Abstract, Fig. 1 & Sec. 3.3",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "ribbed_window_90nm_CTE_deflection_m",
+      "expected_value": 1.0785825888965897e-18,
+      "abs_tol": 1e-22,
+      "units": "m",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_v2_casimir_leak_Nm",
+      "manuscript_location": "Fig. 1c & Sec. 3.3",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "ribbed_window_casimir_leak_torque_Nm",
+      "expected_value": 6.342663895916874e-26,
+      "abs_tol": 1e-30,
+      "units": "N*m",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_cross_2nuis",
+      "manuscript_location": "Abstract, Table 1 & Sec. 3.4",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.lambda_at_alpha_eq_1_um",
+      "expected_value": 10.97,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_cross_4nuis",
+      "manuscript_location": "Abstract, Table 1 & Fig. 2a",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "self_calibrated_4nuisance_crossovers_um.v2_stage1_4K_unsqueezed",
+      "expected_value": 11.36,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_a95_1um",
+      "manuscript_location": "Table 1 (1.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.alpha95_at_1um",
+      "expected_value": 2677570.870249011,
+      "abs_tol": 1.0,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_a95_2um",
+      "manuscript_location": "Table 1 (2.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.alpha95_at_2um",
+      "expected_value": 3964.386809127035,
+      "abs_tol": 0.001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_a95_5um",
+      "manuscript_location": "Table 1 (5.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.alpha95_at_5um",
+      "expected_value": 17.464318536104948,
+      "abs_tol": 1e-05,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_a95_10um",
+      "manuscript_location": "Table 1 (10.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.alpha95_at_10um",
+      "expected_value": 1.3019372963361402,
+      "abs_tol": 1e-06,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_a95_20um",
+      "manuscript_location": "Table 1 (20.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.alpha95_at_20um",
+      "expected_value": 0.24982501558961034,
+      "abs_tol": 1e-06,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s1_a95_38p6um",
+      "manuscript_location": "Table 1 (38.6 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage1_4K_unsqueezed.alpha95_at_38p6um",
+      "expected_value": 0.09881307479160897,
+      "abs_tol": 1e-06,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_cross_2nuis",
+      "manuscript_location": "Abstract, Table 1 & Fig. 1b",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.lambda_at_alpha_eq_1_um",
+      "expected_value": 4.18,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_cross_4nuis",
+      "manuscript_location": "Abstract, Table 1 & Fig. 2",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "self_calibrated_4nuisance_crossovers_um.v2_stage2_45mK_10dB_JPA_squeezed",
+      "expected_value": 4.55,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_a95_1um",
+      "manuscript_location": "Table 1 (1.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.alpha95_at_1um",
+      "expected_value": 20328.050224204388,
+      "abs_tol": 0.01,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_a95_2um",
+      "manuscript_location": "Table 1 (2.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.alpha95_at_2um",
+      "expected_value": 63.4370045417971,
+      "abs_tol": 0.0001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_a95_5um",
+      "manuscript_location": "Abstract, Table 1 & Sec. 3.4",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.alpha95_at_5um",
+      "expected_value": 0.44494786203744796,
+      "abs_tol": 1e-06,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_a95_10um",
+      "manuscript_location": "Abstract, Table 1 & Sec. 3.4",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.alpha95_at_10um",
+      "expected_value": 0.03991507082066848,
+      "abs_tol": 1e-06,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_a95_20um",
+      "manuscript_location": "Table 1 (20.0 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.alpha95_at_20um",
+      "expected_value": 0.008852179660307664,
+      "abs_tol": 1e-07,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_tab1_s2_a95_38p6um",
+      "manuscript_location": "Table 1 (38.6 um)",
+      "source_file": "data/icbt_v2_hardened_results.json",
+      "json_path": "stages.v2_stage2_45mK_10dB_JPA_squeezed.alpha95_at_38p6um",
+      "expected_value": 0.0037950706223327645,
+      "abs_tol": 1e-07,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_sec5_7p1um_4k_a95",
+      "manuscript_location": "Sec. 4.1 (7.1 um)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "gravity_weakening_and_shutoff_audit.eotwash_2020_7p1um_wiggle_test.icbt_v2_4p2K_95CL_limit",
+      "expected_value": 4.0521,
+      "abs_tol": 0.0001,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_sec5_7p1um_45mk_a95",
+      "manuscript_location": "Fig. 2a & Sec. 4.1 (7.1 um)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "gravity_weakening_and_shutoff_audit.eotwash_2020_7p1um_wiggle_test.icbt_v2_45mK_95CL_limit",
+      "expected_value": 0.11418,
+      "abs_tol": 1e-05,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_sec5_7p5um_2nuis_a95",
+      "manuscript_location": "Sec. 4.1 (7.5 um)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_C_bilayer_etch_mismatch_nm.alpha95_at_7p5um_2nuisance",
+      "expected_value": 0.09474,
+      "abs_tol": 1e-05,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_sec5_7p5um_4nuis_a95",
+      "manuscript_location": "Sec. 4.1 (7.5 um)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_C_bilayer_etch_mismatch_nm.alpha95_at_7p5um_4nuisance_with_etch_selfcal",
+      "expected_value": 0.16197,
+      "abs_tol": 1e-05,
+      "units": "dimensionless",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_etch_15nm_rms",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (i)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_C_bilayer_etch_mismatch_nm.sweep.3.equivalent_400trench_random_etch_rms_nm",
+      "expected_value": 169.3,
+      "abs_tol": 0.01,
+      "units": "nm",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_etch_15nm_2nuis_bias",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (i)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_C_bilayer_etch_mismatch_nm.sweep.3.unprofiled_2nuisance_bias_over_sigma",
+      "expected_value": 1.5716,
+      "abs_tol": 0.0001,
+      "units": "sigma",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_etch_15nm_4nuis_bias",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (i)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_C_bilayer_etch_mismatch_nm.sweep.3.self_calibrated_4nuisance_bias_over_sigma",
+      "expected_value": 0.0236,
+      "abs_tol": 0.0001,
+      "units": "sigma",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_cmp_touchdown_nm",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (ii)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_A_cmp_topography_nm.mechanical_touchdown_cliff_nm",
+      "expected_value": 2490.0,
+      "abs_tol": 0.01,
+      "units": "nm",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_cmp_margin_x",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (ii)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_A_cmp_topography_nm.safety_margin_x",
+      "expected_value": 830.0,
+      "abs_tol": 0.01,
+      "units": "ratio",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_patch_grain_5mV_ASD",
+      "manuscript_location": "Sec. 4.2 (iii)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_B_patch_potentials_mV.sweep.1.grain_200nm_patch_vibration_ASD_Nm_rtHz",
+      "expected_value": 5.744e-26,
+      "abs_tol": 1e-29,
+      "units": "N*m/rtHz",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_patch_macro_mV",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (iii)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_B_patch_potentials_mV.macro_asymmetry_failure_cliff_mV",
+      "expected_value": 1465.5,
+      "abs_tol": 0.01,
+      "units": "mV",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_patch_margin_x",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (iii)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_B_patch_potentials_mV.voltage_safety_margin_x",
+      "expected_value": 293.1,
+      "abs_tol": 0.01,
+      "units": "ratio",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_uhv_mbar",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (iv)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_D_residual_uhv_pressure_mbar.Q_halving_cliff_mbar",
+      "expected_value": 3.486e-06,
+      "abs_tol": 1e-09,
+      "units": "mbar",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_cliff_uhv_margin_x",
+      "manuscript_location": "Fig. 2b & Sec. 4.2 (iv)",
+      "source_file": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "json_path": "push_to_failure_cliffs.cliff_D_residual_uhv_pressure_mbar.pressure_safety_margin_x",
+      "expected_value": 349000.0,
+      "abs_tol": 1.0,
+      "units": "ratio",
+      "evidence_tier": "bundled_summary_json"
+    }
+  ]
+}

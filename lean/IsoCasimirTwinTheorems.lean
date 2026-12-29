@@ -1,9 +1,14 @@
+-- SPDX-License-Identifier: MIT
+-- Copyright (c) 2026 Timothy E. Herbin, Scuba Research Collective (ScubaRC)
 /-!
 # Auxiliary Exact-Integer Algebraic Consistency Checks for the Iso-Casimir Bilayer Apparatus
-Checked in **Lean 4.34.1** (`-DwarningAsError=true`) with `#print axioms` verification.
+Checked in **Lean 4.34.1** (`-DwarningAsError=true`) with `leanchecker --fresh`,
+`VerifyModuleAxioms.lean`, and `#print axioms` verification on all ten user theorems.
 
-This auxiliary script checks eight discrete algebraic identities for the depth-inverted
-`[Au(H)/Si(H)]` vs. `[Si(H)/Au(H)]` bilayer geometry and regularized profile-Fisher estimator:
+This auxiliary script checks ten discrete algebraic declarations (two integer square sign
+helpers plus eight bilayer/profile-Fisher identities) accompanying the analytical/numerical
+apparatus design study for the depth-inverted `[Au(H)/Si(H)]` vs. `[Si(H)/Au(H)]` bilayer
+geometry and regularized profile-Fisher estimator:
 
 1. `thm1_bilayer_depth_involution_and_iso_column`: Depth-inversion involution (`σ_z² = id`),
    exact 1D column-mass invariance (`ΔΣ = 0`), and off-diagonal density contrast `2(ρ_top - ρ_bot)² > 0`.
@@ -16,7 +21,8 @@ This auxiliary script checks eight discrete algebraic identities for the depth-i
 5. `thm5_three_parameter_profile_fisher_pos_def`: Strict positive-definiteness of the `3×3`
    prior-regularized Fisher quadratic form across `(α, η_scale, Δs₀)`.
 6. `thm6_yukawa_alpha_minus_one_taylor_cancellation`: Second-order polynomial cancellation
-   `2 + (-1)(1 + x)(2 - 2x + x²) = x² - x³` for complete short-range Yukawa screening (`α = -1`).
+   `2 + (-1)(1 + x)(2 - 2x + x²) = x² - x³` illustrating the `r/λ → 0` short-range limiting
+   behavior `G_eff(r)/G_N → 0` for `α = -1` (whereas at `r = λ`, `G_eff(λ)/G_N = 1 - 2/e ≈ 0.2642`).
 7. `thm7_symmetric_vs_asymmetric_etch_column_leak`: Exact `ΔΣ = 0` column-mass cancellation under
    equal blanket deposition errors vs. `2(ρ_hi - ρ_lo) dh` monopole leakage under asymmetric etching.
 8. `thm8_bilayer_piecewise_autocorrelation_zero_monopole`: Knot continuity and exact zero
@@ -130,8 +136,10 @@ theorem thm4_dual_track_profile_fisher_schur_pos
   dsimp only
   have hcross_nn : w1 * w2 * (y1 * g2 - y2 * g1) ^ 2 ≥ 0 :=
     Int.mul_nonneg (Int.le_of_lt (Int.mul_pos hw1 hw2)) (sq_nonneg (y1 * g2 - y2 * g1))
-  have hy1_nn : w1 * y1 ^ 2 ≥ 0 := Int.mul_nonneg (Int.le_of_lt hw1) (sq_nonneg y1)
-  have hy2_nn : w2 * y2 ^ 2 ≥ 0 := Int.mul_nonneg (Int.le_of_lt hw2) (sq_nonneg y2)
+  have hy1_nn : w1 * y1 ^ 2 ≥ 0 :=
+    Int.mul_nonneg (Int.le_of_lt hw1) (sq_nonneg y1)
+  have hy2_nn : w2 * y2 ^ 2 ≥ 0 :=
+    Int.mul_nonneg (Int.le_of_lt hw2) (sq_nonneg y2)
   have hy_pos : w1 * y1 ^ 2 + w2 * y2 ^ 2 > 0 := by
     cases hy with
     | inl h1 =>
@@ -182,7 +190,8 @@ theorem thm5_three_parameter_profile_fisher_pos_def
       have hpos : piGap * d ^ 2 > 0 := Int.mul_pos hpig (sq_pos_of_ne_zero d hd)
       grind
 
-/-- Theorem 6: `α = -1` Short-Range Yukawa Screening Quadratic Taylor Cancellation. -/
+/-- Theorem 6: `α = -1` Short-Range (`r/λ → 0`) Quadratic Taylor Cancellation
+    (at `r = λ`, `G_eff(λ)/G_N = 1 - 2/e ≈ 0.2642`; cancellation `→ 0` holds in the `x = r/λ → 0` limit). -/
 theorem thm6_yukawa_alpha_minus_one_taylor_cancellation (x : Int) :
     2 + (-1 : Int) * (1 + x) * (2 - 2 * x + x ^ 2) = x ^ 2 - x ^ 3 ∧
     2 + (-1 : Int) * (1 + (0 : Int)) * (2 - 2 * (0 : Int) + (0 : Int) ^ 2) = 0 := by
@@ -223,6 +232,8 @@ theorem thm8_bilayer_piecewise_autocorrelation_zero_monopole (h : Int) :
   unfold wSeg1 wSeg2 wSeg3 wSeg4
   refine ⟨by decide, by grind, by grind, by grind, by grind, by grind⟩
 
+#print axioms sq_nonneg
+#print axioms sq_pos_of_ne_zero
 #print axioms thm1_bilayer_depth_involution_and_iso_column
 #print axioms thm2_bilayer_yukawa_double_difference
 #print axioms thm3_homogeneous_sandwich_zero_contrast

@@ -1,0 +1,57 @@
+{
+  "schema": "scubarc.manuscript_claims.v2",
+  "manuscript": "paper/IsoCasimir_Sub50um_Yukawa_Preprint.tex",
+  "scope_note": "Scope bounded strictly to all declared, source-mapped finite-slab nonlocal IDG erfc projected design-reach statistics in the pinned inventory (5 claims; not an assertion of exhaustive manuscript prose coverage or physical hardware validation).",
+  "claims": [
+    {
+      "claim_id": "iso_idg_quadrature_rel_err",
+      "manuscript_location": "Sec. 3.4",
+      "source_file": "data/icbt_v2_nonlocal_idg_slab_results.json",
+      "json_path": "quadrature_verification.max_relative_quadrature_error",
+      "expected_value": 5.832044846472931e-16,
+      "abs_tol": 1e-18,
+      "units": "relative_error",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_idg_s1_4k_min_lc_um",
+      "manuscript_location": "Abstract, Table 1 & Sec. 3.4",
+      "source_file": "data/icbt_v2_nonlocal_idg_slab_results.json",
+      "json_path": "nonlocal_idg_95CL_min_detectable_lc_um.icbt_v2_stage1_4p2K_4nuisance",
+      "expected_value": 11.76,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_idg_s2_45mk_min_lc_um",
+      "manuscript_location": "Abstract, Table 1 & Sec. 3.4",
+      "source_file": "data/icbt_v2_nonlocal_idg_slab_results.json",
+      "json_path": "nonlocal_idg_95CL_min_detectable_lc_um.icbt_v2_stage2_45mK_4nuisance",
+      "expected_value": 5.54,
+      "abs_tol": 0.0001,
+      "units": "um",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_idg_s1_snr_18p42um",
+      "manuscript_location": "Sec. 3.4",
+      "source_file": "data/icbt_v2_nonlocal_idg_slab_results.json",
+      "json_path": "benchmark_18p42um_SNR_sigma.icbt_v2_stage1_4p2K_4nuisance",
+      "expected_value": 6.758,
+      "abs_tol": 0.0001,
+      "units": "sigma",
+      "evidence_tier": "bundled_summary_json"
+    },
+    {
+      "claim_id": "iso_idg_s2_snr_18p42um",
+      "manuscript_location": "Sec. 3.4",
+      "source_file": "data/icbt_v2_nonlocal_idg_slab_results.json",
+      "json_path": "benchmark_18p42um_SNR_sigma.icbt_v2_stage2_45mK_4nuisance",
+      "expected_value": 127.022,
+      "abs_tol": 0.0001,
+      "units": "sigma",
+      "evidence_tier": "bundled_summary_json"
+    }
+  ]
+}

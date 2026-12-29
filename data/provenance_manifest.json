@@ -1,0 +1,140 @@
+{
+  "schema": "scubarc.provenance_manifest.v3",
+  "repository": "iso-casimir-sub50um-twin",
+  "scope_statement": "Verifies exact SHA-256 digests and byte sizes of the complete pinned 16-artifact repository inventory, validates all 64 declared, source-mapped numerical design-projection statistics with canonical and semantic unit checks (not an assertion of exhaustive manuscript prose coverage or physical hardware validation), and reconciles post-run input digests and figure PNG invariants. All ICBT v2 results are analytical/numerical apparatus design projections, NOT empirical laboratory measurements.",
+  "unbundled_inputs_and_limitations": [
+    "All ICBT v2 sensitivity curves, crossover wavelengths, and cleanroom tolerance cliffs are analytical and numerical apparatus design projections (no physical ICBT v2 hardware measurements exist).",
+    "External published comparator values from Lee et al. (Phys. Rev. Lett. 124, 101101, 2020) are cited solely via primary-text scalar values (s_min = 52 um foil separation, |alpha| = 1 crossover at lambda = 38.6 um, 120w ring torque 1.75 fN*m at 52 um, and text-noted local Delta_chi^2 = 3.3 at lambda = 7.1 um) rather than digitized from plots.",
+    "Legacy plot-read comparator arrays stored inside data/iso_casimir_yukawa_results.json, data/icbt_v2_integrity_and_weakening_cliffs.json, and data/icbt_v2_nonlocal_idg_slab_results.json are excluded from all manuscript claims, tables, prose, and figure renderers."
+  ],
+  "tracked_artifacts": [
+    {
+      "artifact_id": "icbt_cad_and_mjcf_summary",
+      "path": "data/icbt_cad_and_mjcf_summary.json",
+      "bytes": 1182,
+      "sha256": "2ac3a2f7c233012232212a09b0b15f2ad74118957439daa52922c0d936fd7745",
+      "role": "bundled_summary_json",
+      "provenance_note": "CAD/MuJoCo assembly mass-parity and spin-clearance summary JSON."
+    },
+    {
+      "artifact_id": "icbt_v1_break_test_report",
+      "path": "data/icbt_v1_break_test_report.json",
+      "bytes": 4726,
+      "sha256": "1586721fa04affac6227759cdcb57fda45d07b7ffac4c37dcc14e74dd9152731",
+      "role": "bundled_summary_json",
+      "provenance_note": "Six-vector condensed-matter and statistical break-test summary JSON for pre-audit ICBT v1."
+    },
+    {
+      "artifact_id": "icbt_v2_hardened_results",
+      "path": "data/icbt_v2_hardened_results.json",
+      "bytes": 11400,
+      "sha256": "dce48d49409f39f6bb4de2b085f2494c68e59572eb781436831efe81e0982776",
+      "role": "bundled_summary_json",
+      "provenance_note": "3D Hankel-Bessel Yukawa projected design sensitivity summary JSON for ICBT v2."
+    },
+    {
+      "artifact_id": "icbt_v2_integrity_and_weakening_cliffs",
+      "path": "data/icbt_v2_integrity_and_weakening_cliffs.json",
+      "bytes": 11665,
+      "sha256": "594b3ac13b43e82c5428b4d0f4486ee854cdd4c5ffbd21a997068cf8dcc2aa4a",
+      "role": "bundled_summary_json",
+      "provenance_note": "4-nuisance crossover and simulated cleanroom tolerance failure-cliff summary JSON."
+    },
+    {
+      "artifact_id": "icbt_v2_nonlocal_idg_slab_results",
+      "path": "data/icbt_v2_nonlocal_idg_slab_results.json",
+      "bytes": 1334,
+      "sha256": "d410396abaa3aa83716f146af593d9fdec3f1c56b0a3ef16f921a554f4479124",
+      "role": "bundled_summary_json",
+      "provenance_note": "Finite-slab erfc nonlocal IDG projected design sensitivity summary JSON."
+    },
+    {
+      "artifact_id": "iso_casimir_yukawa_results",
+      "path": "data/iso_casimir_yukawa_results.json",
+      "bytes": 36003,
+      "sha256": "0f7ff0962c30c3bbb25b72d5e943e3f13aaaf42456c6aa3706a882c61958d8c1",
+      "role": "bundled_summary_json",
+      "provenance_note": "Initial pre-break-test ICBT v1 baseline simulation output JSON."
+    },
+    {
+      "artifact_id": "simulate_icbt_v2_hardened_py",
+      "path": "src/simulate_icbt_v2_hardened.py",
+      "bytes": 11348,
+      "sha256": "8f4fa0e49ee381dd58001c35062f61561599948ac3cbbfae0ae6670aeee37d12",
+      "role": "analysis_script",
+      "provenance_note": "3D cylindrical Hankel-Bessel Yukawa design projection solver."
+    },
+    {
+      "artifact_id": "break_test_icbt_v1_py",
+      "path": "src/break_test_icbt_v1.py",
+      "bytes": 25119,
+      "sha256": "ce5d17fd03e3218db7236ee6ad33cabdcdd38b91aff7462c7d2bb88fd7628216",
+      "role": "analysis_script",
+      "provenance_note": "Six-vector condensed-matter and statistical break-test script."
+    },
+    {
+      "artifact_id": "audit_weakening_and_fab_cliffs_py",
+      "path": "src/audit_weakening_and_fab_cliffs.py",
+      "bytes": 20047,
+      "sha256": "4f4be717b7cd993abbe663c35faf05e7a3586a73084a1ebba4abfdba7752e066",
+      "role": "analysis_script",
+      "provenance_note": "Cleanroom etch, CMP, patch-potential, and UHV failure-cliff simulation script."
+    },
+    {
+      "artifact_id": "audit_nonlocal_idg_slab_py",
+      "path": "src/audit_nonlocal_idg_slab.py",
+      "bytes": 11990,
+      "sha256": "c9c169209b25259b359dc3335c485741fdf32c31d6da953dc9ff04566064d87c",
+      "role": "analysis_script",
+      "provenance_note": "Finite-slab 3D erfc nonlocal IDG Green's function solver."
+    },
+    {
+      "artifact_id": "render_icbt_v2_sheet_py",
+      "path": "src/render_icbt_v2_sheet.py",
+      "bytes": 15249,
+      "sha256": "3e89c78ca1205c0e43312ac05fed8224b11777876831eb1cc408105236138baa",
+      "role": "renderer_script",
+      "provenance_note": "Figure 1 4-panel apparatus design and projected sensitivity renderer."
+    },
+    {
+      "artifact_id": "render_icbt_failure_cliffs_py",
+      "path": "src/render_icbt_failure_cliffs.py",
+      "bytes": 13363,
+      "sha256": "507fcc44333d875b7406543de6af98d3cf1bbad38d15deeac151be68424973f9",
+      "role": "renderer_script",
+      "provenance_note": "Figure 2 2-panel short-range screening and cleanroom failure-cliff renderer."
+    },
+    {
+      "artifact_id": "iso_lean_theorems",
+      "path": "lean/IsoCasimirTwinTheorems.lean",
+      "bytes": 11778,
+      "sha256": "de706a648afc705f61779e9e44634bfedc207f918613f6f29a6ed1f9182424a9",
+      "role": "lean_proof_script",
+      "provenance_note": "Auxiliary exact-integer algebraic checks for bilayer depth-inversion and Fisher positivity (Lean 4.34.1)."
+    },
+    {
+      "artifact_id": "iso_lean_auditor",
+      "path": "lean/VerifyModuleAxioms.lean",
+      "bytes": 13563,
+      "sha256": "58dccbf1e6b37964eb8858c1685a039e059369243737eaf64dad5aa454cb094d",
+      "role": "lean_proof_script",
+      "provenance_note": "Environment-based declaration inventory and transitive kernel DAG axiom auditor (Lean 4.34.1)."
+    },
+    {
+      "artifact_id": "simulate_iso_casimir_yukawa_py",
+      "path": "src/simulate_iso_casimir_yukawa.py",
+      "bytes": 22111,
+      "sha256": "82f7a165c57d42762aa4fbbbba37a507e6bda1a761903b9362442f92eb80c10b",
+      "role": "analysis_script",
+      "provenance_note": "Baseline ICBT v1 Yukawa and Casimir/patch budget simulation script."
+    },
+    {
+      "artifact_id": "build_icbt_cad_and_plots_py",
+      "path": "src/build_icbt_cad_and_plots.py",
+      "bytes": 39520,
+      "sha256": "d623641167f179ecf1bcaedf336073d87ef6abf36dfe40a553fb1fbaf28a2210",
+      "role": "renderer_script",
+      "provenance_note": "Watertight STL/MJCF CAD builder and initial 4-panel sheet renderer."
+    }
+  ]
+}

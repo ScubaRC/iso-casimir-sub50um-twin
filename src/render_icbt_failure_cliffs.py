@@ -1,3 +1,5 @@
+# SPDX-License-Identifier: MIT
+# Copyright (c) 2026 Timothy E. Herbin, Scuba Research Collective (ScubaRC)
 # /// script
 # requires-python = ">=3.11"
 # dependencies = [
@@ -7,13 +9,18 @@
 # ]
 # ///
 """
-Computes exact 4-nuisance (eta, Delta_s0, dH_fine, dH_coarse) crossover wavelengths
+Verifies exact 4-nuisance (eta, Delta_s0, dH_fine, dH_coarse) projected design
+crossover wavelengths against pinned data/icbt_v2_integrity_and_weakening_cliffs.json
 and renders the 2-panel companion figure:
-  iso_casimir_twin_release/cad/icbt_v2_weakening_and_failure_cliffs.png
-Panel (a): Hair-to-Red-Blood-Cell Gravity-Weakening / Shutoff Canyon (G_eff(r)/G_inf vs r,
-           showing where complete G -> 0 shutoff hides below 38.6 um today vs ICBT v2 2-nuisance & 4-nuisance).
-Panel (b): Push-to-Failure Manufacturing Cliffs (Unprofiled 2-Nuisance vs Self-Calibrated 4-Nuisance
-           Bilayer Etch Asymmetry dH, plus CMP, Patch-Potential, and UHV safety margins).
+  cad/icbt_v2_weakening_and_failure_cliffs.png
+Panel (a): Projected ICBT v2 Signed Design Lower Bound on G_eff(r=lambda)/G_N >= 1 - (2/e)|alpha|_95(lambda)
+           for |alpha| <= |alpha|_95(lambda) (display clipped at y = 0: once |alpha|_95 > e/2 ~= 1.359,
+           1 - (2/e)|alpha|_95 < 0 and positive G_eff(lambda) is unconstrained), explicitly marking
+           1 - 2/e ~= 0.2642 at r = lambda for alpha = -1 (while complete screening G_eff(r)/G_N -> 0
+           holds only in the short-range limit r/lambda -> 0) and showing only primary-text Lee et al. (2020)
+           scalar benchmarks (zero plot-read envelopes).
+Panel (b): Simulated Push-to-Failure Cleanroom Cliffs (Unprofiled 2-Nuisance vs Self-Calibrated
+           4-Nuisance Bilayer Etch Asymmetry dH, plus CMP, Patch-Potential, and UHV design margins).
 """
 
 from __future__ import annotations
@@ -53,13 +60,12 @@ def eval_bilayer(n_sym: int, k_grid: np.ndarray, fn_sq: np.ndarray, sep_s: np.nd
 
 
 def main() -> None:
-    v2_res = json.loads((REL_DIR / "data" / "icbt_v2_hardened_results.json").read_text())
-    cliff_res = json.loads(CLIFF_JSON.read_text())
+    v2_res = json.loads((REL_DIR / "data" / "icbt_v2_hardened_results.json").read_text(encoding="utf-8"))
+    cliff_res = json.loads(CLIFF_JSON.read_text(encoding="utf-8"))
 
     k_fine, fn_fine = build_hankel_track_cache(200, 4.5e-3, 7.1e-3, 8.0e-6)
     k_coarse, fn_coarse = build_hankel_track_cache(48, 7.7e-3, 9.8e-3, 8.0e-6)
 
-    # Compute full 4-nuisance |alpha|_95(lambda) curve across [1.0, 100.0] um for both 4.2K and 45mK!
     lambdas_um = np.array(v2_res["stages"]["v2_stage2_45mK_10dB_JPA_squeezed"]["lambdas_um"], dtype=float)
     curves_4nuis = {}
     crossovers_4nuis = {}
@@ -98,104 +104,137 @@ def main() -> None:
             a95_4.append(1.96 * math.sqrt(float(np.linalg.inv(F4)[0, 0])))
         arr4 = np.array(a95_4)
         curves_4nuis[sname] = arr4
-        # Interpolate |alpha|_95 == 1.0 crossover:
         idx_c = int(np.where(arr4 <= 1.0)[0][0])
         l_cross = float(np.exp(np.interp(0.0, [math.log(arr4[idx_c]), math.log(arr4[idx_c - 1])], [math.log(lambdas_um[idx_c]), math.log(lambdas_um[idx_c - 1])])))
         crossovers_4nuis[sname] = round(l_cross, 2)
 
-    cliff_res["self_calibrated_4nuisance_crossovers_um"] = crossovers_4nuis
-    CLIFF_JSON.write_text(json.dumps(cliff_res, indent=2))
-    print("4-nuisance |alpha|=1 crossovers (um):", crossovers_4nuis)
+    pinned_cross = cliff_res.get("self_calibrated_4nuisance_crossovers_um", {})
+    assert crossovers_4nuis == pinned_cross, f"4-nuisance crossover mismatch: {crossovers_4nuis} vs {pinned_cross}"
+    print("Verified 4-nuisance |alpha|=1 projected crossovers (um):", crossovers_4nuis)
 
-    # =========================================================================
-    # RENDER 2-PANEL COMPANION FIGURE
-    # =========================================================================
     plt.rcParams.update({
         "font.family": "DejaVu Sans",
-        "font.size": 9.2,
-        "axes.titlesize": 10.4,
+        "font.size": 9.1,
+        "axes.titlesize": 10.1,
         "axes.titleweight": "bold",
-        "axes.labelsize": 9.5,
+        "axes.labelsize": 9.4,
     })
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.2), facecolor="white")
-    fig.subplots_adjust(left=0.065, right=0.98, top=0.87, bottom=0.13, wspace=0.22)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.8, 5.35), facecolor="white")
+    fig.subplots_adjust(left=0.065, right=0.98, top=0.865, bottom=0.13, wspace=0.22)
     fig.suptitle(
-        "Upfront Bound-Integrity Audit: Hair-to-Red-Blood-Cell Gravity-Shutoff Canyon & Push-to-Failure Manufacturing Cliffs",
-        fontsize=11.8,
+        "Projected ICBT v2 Design Sensitivity: Short-Range Yukawa Coupling at r = λ & Cleanroom Tolerance Cliffs",
+        fontsize=11.6,
         fontweight="bold",
-        y=0.965,
+        y=0.962,
         color="#0F172A",
     )
 
-    # --- Panel (a): Minimum Allowed G_eff(r)/G_inf Under Short-Range Yukawa Screening (r = lambda) ---
-    w_anch = [
-        (1.0, 1.8e6), (2.0, 6.5e4), (3.0, 1.4e4), (4.18, 3.8e3), (5.0, 1.7e3),
-        (7.1, 380.0), (7.5, 310.0), (10.0, 92.0), (15.0, 15.0), (20.0, 5.2),
-        (30.0, 1.75), (38.6, 1.00), (48.0, 0.62), (60.0, 0.35), (75.0, 0.19), (100.0, 0.095),
-    ]
-    r_plot = np.geomspace(2.0, 100.0, 300)
-    w_interp = np.exp(np.interp(np.log(r_plot), np.log([x[0] for x in w_anch]), np.log([x[1] for x in w_anch])))
+    # --- Panel (a): Projected ICBT v2 Signed Lower Bound on G_eff(r=lambda)/G_N (Zero Empirical Envelopes) ---
+    r_plot = np.geomspace(2.0, 100.0, 900)
     a2_45 = np.exp(np.interp(np.log(r_plot), np.log(lambdas_um), np.log(v2_res["stages"]["v2_stage2_45mK_10dB_JPA_squeezed"]["alpha95_2nuisance_hankel"])))
     a4_45 = np.exp(np.interp(np.log(r_plot), np.log(lambdas_um), np.log(curves_4nuis["v2_stage2_45mK_10dB_JPA_squeezed"])))
     a4_4k = np.exp(np.interp(np.log(r_plot), np.log(lambdas_um), np.log(curves_4nuis["v2_stage1_4K_unsqueezed"])))
 
-    # Minimum allowed G_eff(r=lambda)/G_inf >= max(0, 1 - (2/e)*|alpha|_95)
-    gmin_world = np.maximum(0.0, 1.0 - (2.0 / math.e) * w_interp)
-    gmin_4k = np.maximum(0.0, 1.0 - (2.0 / math.e) * a4_4k)
-    gmin_45_4nuis = np.maximum(0.0, 1.0 - (2.0 / math.e) * a4_45)
-    gmin_45_2nuis = np.maximum(0.0, 1.0 - (2.0 / math.e) * a2_45)
+    # At r = lambda, G_eff(lambda)/G_N = 1 + alpha*(2/e); for signed |alpha| <= |alpha|_95,
+    # the exact algebraic lower bound is 1 - (2/e)*|alpha|_95 (negative once |alpha|_95 > e/2 ~= 1.35914).
+    geff_alpha_minus1_at_lam = 1.0 - (2.0 / math.e)
+    gmin_4k = 1.0 - (2.0 / math.e) * a4_4k
+    gmin_45_4nuis = 1.0 - (2.0 / math.e) * a4_45
+    gmin_45_2nuis = 1.0 - (2.0 / math.e) * a2_45
 
-    ax1.fill_between(r_plot, 0.0, gmin_world, color="#CBD5E1", alpha=0.55, label="Ruled out today (Eöt-Wash 2020 + HUST 2020)")
-    ax1.fill_between(r_plot, gmin_world, gmin_45_4nuis, color="#DBEAFE", alpha=0.65, label="New G→0 shutoff canyon closed by ICBT v2 (4-nuisance)")
-    ax1.plot(r_plot, gmin_world, color="#475569", lw=2.2, label="Today's floor: G_eff = 0 allowed everywhere below 28.4–38.6 μm!")
-    ax1.plot(r_plot, gmin_4k, color="#059669", lw=1.8, ls="-.", label=f"ICBT v2 (4.2 K, 4-nuisance): |α|=1 at {crossovers_4nuis['v2_stage1_4K_unsqueezed']:.2f} μm")
-    ax1.plot(r_plot, gmin_45_4nuis, color="#1D4ED8", lw=2.3, label=f"ICBT v2 (45 mK, 4-nuisance etch-immune): |α|=1 at {crossovers_4nuis['v2_stage2_45mK_10dB_JPA_squeezed']:.2f} μm")
-    ax1.plot(r_plot, gmin_45_2nuis, color="#1E3A8A", lw=1.3, ls=":", label="ICBT v2 (45 mK, 2-nuisance ideal etch): |α|=1 at 4.18 μm")
+    ax1.fill_between(
+        r_plot, 0.0, gmin_45_4nuis,
+        where=(gmin_45_4nuis >= 0.0), interpolate=True,
+        color="#DBEAFE", alpha=0.50,
+        label="Projected ICBT v2 positive-bound region (45 mK, 4-nuis., |α|₉₅ < e/2)"
+    )
+    ax1.plot(
+        r_plot, gmin_4k, color="#059669", lw=2.0, ls="-.",
+        label=f"Projected ICBT v2 (4.2 K, 4-nuis., λ₁={crossovers_4nuis['v2_stage1_4K_unsqueezed']:.2f} μm)"
+    )
+    ax1.plot(
+        r_plot, gmin_45_4nuis, color="#1D4ED8", lw=2.4,
+        label=f"Projected ICBT v2 (45 mK, 4-nuis., λ₁={crossovers_4nuis['v2_stage2_45mK_10dB_JPA_squeezed']:.2f} μm)"
+    )
+    ax1.plot(
+        r_plot, gmin_45_2nuis, color="#1E3A8A", lw=1.4, ls=":",
+        label="Projected ICBT v2 (45 mK, 2-nuis., λ₁=4.18 μm)"
+    )
 
-    # Vertical biological scale landmarks: Human Hair (75 um) vs Red Blood Cell (7.5 um)!
-    ax1.axvline(75.0, color="#7C2D12", ls="--", lw=1.2, alpha=0.8)
-    ax1.text(71.0, 0.58, "Human Hair\n(75 μm)\nG ≥ 0.86 G₀ today", ha="right", va="center", fontsize=7.8, fontweight="bold", color="#7C2D12", bbox=dict(boxstyle="round,pad=0.24", facecolor="#FEF3C7", edgecolor="#F59E0B"))
+    ax1.axhline(
+        geff_alpha_minus1_at_lam, color="#9333EA", ls="--", lw=1.35,
+        label=f"α=−1 at r=λ: 1−2/e ≈ {geff_alpha_minus1_at_lam:.4f} (G_eff→0 as r/λ→0)"
+    )
 
-    ax1.axvline(7.5, color="#DC2626", ls="--", lw=1.45)
-    ax1.text(8.0, 0.45, "Red Blood Cell (7.5 μm)\n• Today: G_eff = 0 allowed!\n  (Eöt-Wash 7.1 μm Δχ²=3.3)\n• ICBT v2: G ≥ 0.88 G₀\n  (4,806σ test of 7.1 μm hint!)", ha="left", va="center", fontsize=7.55, fontweight="bold", color="#7F1D1D", bbox=dict(boxstyle="round,pad=0.26", facecolor="#FEF2F2", edgecolor="#FCA5A5"))
+    # Primary-text scalar reference points ONLY from Lee et al. (2020)
+    ax1.scatter(
+        [38.6], [geff_alpha_minus1_at_lam], color="#0EA5E9", marker="D", s=58, zorder=8,
+        edgecolor="#0F172A", lw=1.0,
+        label="Lee et al. (2020) text |α|=1 (λ=38.6 μm); s_min=52 μm"
+    )
+    ax1.axvline(52.0, color="#0284C7", ls="--", lw=1.25, alpha=0.85)
+    ax1.axvline(7.1, color="#DC2626", ls="-.", lw=1.35, alpha=0.88, label="Lee et al. (2020) text Δχ²=3.3 (λ=7.1 μm)")
+
+    ax1.annotate(
+        "Lee et al. (2020) text |α|=1\n(λ = 38.6 μm, 1−2/e ≈ 0.2642)",
+        xy=(38.6, geff_alpha_minus1_at_lam),
+        xytext=(15.5, 0.36),
+        arrowprops=dict(arrowstyle="->", color="#0369A1", lw=1.15),
+        fontsize=6.85, fontweight="bold", color="#0C4A6E",
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#F0F9FF", edgecolor="#7DD3FC", alpha=0.95),
+    )
+
+    ax1.text(
+        0.975, 0.67,
+        "Apparatus Design Projection (Not Empirical Data)\n"
+        "• Signed bound (|α| ≤ |α|₉₅): G_eff(λ)/G_N ≥ 1 − (2/e)|α|₉₅\n"
+        "• Display clipped at y = 0: once |α|₉₅ > e/2 ≈ 1.359,\n"
+        "  1 − (2/e)|α|₉₅ < 0 (positive G_eff(λ) unconstrained)\n"
+        "• α = −1 at r = λ gives 1 − 2/e ≈ 0.2642 (G_eff → 0 as r/λ → 0)\n"
+        "• λ = 7.1 μm: |α|₉₅ = 0.114 (2-nuis.); λ = 7.5 μm: G_eff/G_N ≥ 0.88 (4-nuis.)",
+        transform=ax1.transAxes,
+        ha="right", va="center", zorder=9,
+        fontsize=6.55, fontweight="bold", color="#1E293B",
+        bbox=dict(boxstyle="round,pad=0.25", facecolor="#F8FAFC", edgecolor="#93C5FD", alpha=0.98),
+    )
 
     ax1.axhline(1.0, color="#0F172A", ls=":", lw=1.0)
     ax1.set_xscale("log")
     ax1.set_xlim(2.0, 100.0)
-    ax1.set_ylim(-0.03, 1.08)
-    ax1.set_xlabel("Interaction Distance Scale r = λ [μm]   (Red Blood Cell = 7.5 μm  ↔  Human Hair = 75 μm)")
-    ax1.set_ylabel("Minimum Allowed Gravity Strength  G_eff(r) / G_∞  (95% CL)")
-    ax1.set_title("(a) Where Gravity Could Weakly Fade to Zero Today (α < 0 Canyon)")
+    ax1.set_ylim(0.0, 1.08)
+    ax1.set_xlabel("Evaluated Yukawa Range Scale r = λ [μm]")
+    ax1.set_ylabel("Signed Lower Bound  1 − (2/e)|α|₉₅  on  G_eff(λ)/G_N  (clipped at y=0)", fontsize=8.55)
+    ax1.set_title("(a) Projected Signed Lower Bound on G_eff(r=λ)/G_N (Clipped at y = 0)")
     ax1.grid(True, which="both", ls=":", alpha=0.45)
-    ax1.legend(loc="lower right", fontsize=7.25, framealpha=0.94)
+    ax1.legend(loc="lower right", fontsize=6.25, labelspacing=0.26, borderpad=0.35, framealpha=0.95)
 
-    # --- Panel (b): Push-to-Failure Manufacturing Cliffs (Etch Asymmetry dH + Summary Bar Table) ---
+    # --- Panel (b): Simulated Push-to-Failure Cleanroom Cliffs ---
     sw = cliff_res["push_to_failure_cliffs"]["cliff_C_bilayer_etch_mismatch_nm"]["sweep"]
     dh_x = np.array([r["coherent_200th_harmonic_etch_mismatch_nm"] for r in sw])
     b2_y = np.array([r["unprofiled_2nuisance_bias_over_sigma"] for r in sw])
     b4_y = np.array([r["self_calibrated_4nuisance_bias_over_sigma"] for r in sw])
 
-    ax2.axhline(1.0, color="#DC2626", ls="--", lw=1.5, label="1.0σ Systematic Failure Cliff (False Yukawa Bias = Statistical σ)")
-    ax2.plot(dh_x, b2_y, color="#D97706", marker="o", lw=2.0, label="Unprofiled 2-Nuisance Fit (breaks at δH_coh = 9.5 nm / 108 nm rand RMS!)")
-    ax2.plot(dh_x, b4_y, color="#059669", marker="s", lw=2.2, label="4-Nuisance Large-Gap Self-Calibrated Fit (survives past 630 nm / 7.1 μm RMS!)")
+    ax2.axhline(1.0, color="#DC2626", ls="--", lw=1.5, label="1.0σ Systematic Failure Threshold (|Δα_bias| = σ_α)")
+    ax2.plot(dh_x, b2_y, color="#D97706", marker="o", lw=2.0, label="Simulated Unprofiled 2-Nuisance Fit (crosses 1σ near δH_coh ≈ 9.5 nm)")
+    ax2.plot(dh_x, b4_y, color="#059669", marker="s", lw=2.2, label="Simulated 4-Nuisance Large-Gap Self-Calibrated Fit (<1σ past 600 nm)")
 
     ax2.axvline(15.0, color="#475569", ls=":", lw=1.3)
     ax2.annotate(
-        "Referee ±15 nm Etch Attack:\n• Unprofiled 2-nuis: 1.57σ FAIL!\n• 4-nuis self-cal: 0.024σ PASS (66× cleaner!)",
+        "Simulated ±15 nm Etch Offset:\n• Unprofiled 2-nuis.: 1.57σ bias\n• 4-nuis. self-cal.: 0.024σ bias (66× lower)",
         xy=(15.0, 1.57),
         xytext=(0.65, 5.2),
         arrowprops=dict(arrowstyle="->", color="#92400E", lw=1.2),
-        fontsize=7.45,
+        fontsize=7.35,
         fontweight="bold",
         color="#78350F",
         bbox=dict(boxstyle="round,pad=0.26", facecolor="#FFFBEB", edgecolor="#FCD34D"),
     )
 
     other_cliffs_txt = (
-        "All Other Push-to-Failure Cliffs (45 mK):\n"
-        "• CMP Roughness: crashes at 2,490 nm BEFORE\n"
+        "Projected Cleanroom Failure Cliffs (45 mK Design):\n"
+        "• CMP Roughness: touchdown at 2,490 nm before\n"
         "  Casimir flexion hits 0.05σ (830× > 3 nm spec)\n"
-        "• Voltage Patches: breaks at 1,466 mV macro\n"
+        "• Voltage Patches: 1σ cliff at 1,465.5 mV macro\n"
         "  asymmetry (293× > 5 mV Kelvin-nulled AuPd)\n"
         "• Residual ⁴He UHV: Q halves at 3.5×10⁻⁶ mbar\n"
         "  (349,000× > 10⁻¹¹ mbar cryopumped UHV)"
@@ -207,7 +246,7 @@ def main() -> None:
         transform=ax2.transAxes,
         ha="left",
         va="top",
-        fontsize=7.35,
+        fontsize=7.25,
         color="#0F172A",
         bbox=dict(boxstyle="round,pad=0.30", facecolor="#F8FAFC", edgecolor="#CBD5E1", alpha=0.95),
     )
@@ -216,11 +255,11 @@ def main() -> None:
     ax2.set_yscale("log")
     ax2.set_xlim(0.4, 800.0)
     ax2.set_ylim(5e-4, 120.0)
-    ax2.set_xlabel("Coherent 200th-Harmonic Etch Asymmetry δH_coh [nm] (15 nm = 169 nm rand RMS)", fontsize=8.8)
-    ax2.set_ylabel("False Yukawa Bias at 7.5 μm  (|Δα_bias| / σ_α)")
-    ax2.set_title("(b) Push-to-Failure Cleanroom Cliffs & 4-Nuisance Etch Self-Calibration")
+    ax2.set_xlabel("Coherent 200th-Harmonic Etch Asymmetry δH_coh [nm] (15 nm = 169.3 nm rand RMS)", fontsize=8.7)
+    ax2.set_ylabel("Simulated False Yukawa Bias at 7.5 μm  (|Δα_bias| / σ_α)")
+    ax2.set_title("(b) Simulated Cleanroom Tolerance Cliffs & 4-Nuisance Self-Calibration")
     ax2.grid(True, which="both", ls=":", alpha=0.45)
-    ax2.legend(loc="upper left", fontsize=7.3, framealpha=0.94)
+    ax2.legend(loc="upper left", fontsize=7.2, framealpha=0.94)
 
     out_png = REL_DIR / "cad" / "icbt_v2_weakening_and_failure_cliffs.png"
     fig.savefig(out_png, dpi=240)
