@@ -26,7 +26,14 @@ jobs:
             --claims data/manuscript_claims.json \
             --claims data/manuscript_nonlocal_claims.json
 
+      - name: Install Headless Mesa EGL Libraries for Offscreen MuJoCo CAD Rendering
+        run: |
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1-mesa-dri libgles2
+
       - name: Run Break-Test, 3D Hankel-Bessel Yukawa & Nonlocal IDG erfc Slab Solvers + Render Figures
+        env:
+          MUJOCO_GL: egl
         run: |
           set -euo pipefail
           uv run src/simulate_iso_casimir_yukawa.py
